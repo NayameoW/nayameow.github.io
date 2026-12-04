@@ -1,69 +1,61 @@
 /*******************************************************************************
- * Themes
+ * Themes — Kyoto Swiss (Gallery White / Darkroom Slate)
  ******************************************************************************/
 
 @use "sass:color";
 
 :root {
   color-scheme: light;
-  --global-bg-color: #{$white-color};
+
+  // Kyoto Swiss semantic tokens
+  --ks-bg: #{$ks-bg-light};
+  --ks-surface: #{$ks-surface-light};
+  --ks-text: #{$ks-text-light};
+  --ks-text-muted: #{$ks-text-muted-light};
+  --ks-border: #{$ks-border-light};
+  --ks-accent: #{$ks-accent-light};
+  --ks-accent-fg: #ffffff;
+  --ks-stamp: #{$ks-stamp-light};
+  --ks-font-sans: "Inter", "Noto Sans SC", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --ks-font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  // Compatibility tokens for al-folio components & medium-zoom (must remain 6-digit hex)
+  --global-bg-color: #{$ks-bg-light};
   --global-code-bg-color: #{$code-bg-color-light};
-  --global-text-color: #{$black-color};
-  --global-text-color-light: #{$grey-color};
-  --global-theme-color: #{$purple-color};
-  --global-hover-color: #{$purple-color};
+  --global-text-color: #{$ks-text-light};
+  --global-text-color-light: #{$ks-text-muted-light};
+  --global-theme-color: #{$ks-accent-light};
+  --global-hover-color: #{$ks-accent-light};
   --global-hover-text-color: #{$white-color};
-  --global-footer-bg-color: #{$grey-color-dark};
-  --global-footer-text-color: #{$grey-color-light};
-  --global-footer-link-color: #{$white-color};
-  --global-distill-app-color: #{$grey-color};
-  --global-divider-color: rgba(0, 0, 0, 0.1);
-  --global-card-bg-color: #{$white-color};
-  --global-highlight-color: #{$red-color-dark};
+  --global-footer-bg-color: #{$ks-bg-light};
+  --global-footer-text-color: #{$ks-text-muted-light};
+  --global-footer-link-color: #{$ks-accent-light};
+  --global-distill-app-color: #{$ks-text-muted-light};
+  --global-divider-color: #{$ks-border-light};
+  --global-card-bg-color: #{$ks-surface-light};
+  --global-highlight-color: #{$ks-stamp-light};
   --global-back-to-top-bg-color: rgba(
-    #{color.channel($black-color, "red", $space: rgb)},
-    #{color.channel($black-color, "green", $space: rgb)},
-    #{color.channel($black-color, "blue", $space: rgb)},
-    0.4
+    #{color.channel($ks-text-light, "red", $space: rgb)},
+    #{color.channel($ks-text-light, "green", $space: rgb)},
+    #{color.channel($ks-text-light, "blue", $space: rgb)},
+    0.72
   );
   --global-back-to-top-text-color: #{$white-color};
-  --global-newsletter-bg-color: #{$white-color};
-  --global-newsletter-text-color: #{$black-color};
+  --global-newsletter-bg-color: #{$ks-surface-light};
+  --global-newsletter-text-color: #{$ks-text-light};
 
-  --global-tip-block: #42b983;
-  --global-tip-block-bg: #e2f5ec;
-  --global-tip-block-text: #215d42;
-  --global-tip-block-title: #359469;
-  --global-warning-block: #e7c000;
-  --global-warning-block-bg: #fff8d8;
-  --global-warning-block-text: #6b5900;
-  --global-warning-block-title: #b29400;
-  --global-danger-block: #c00;
-  --global-danger-block-bg: #ffe0e0;
-  --global-danger-block-text: #600;
-  --global-danger-block-title: #c00;
-
-  #light-toggle-system {
-    padding-left: 10px;
-    padding-top: 12px;
-    display: block;
-  }
-
-  #light-toggle-dark {
-    display: none;
-  }
-
-  #light-toggle-light {
-    display: none;
-  }
-
-  .only-light {
-    display: block;
-  }
-
-  .only-dark {
-    display: none;
-  }
+  --global-tip-block: #2e7d5b;
+  --global-tip-block-bg: #eef7f3;
+  --global-tip-block-text: #1c4d38;
+  --global-tip-block-title: #2e7d5b;
+  --global-warning-block: #b8860b;
+  --global-warning-block-bg: #fdf9eb;
+  --global-warning-block-text: #5c4507;
+  --global-warning-block-title: #946b06;
+  --global-danger-block: #{$ks-stamp-light};
+  --global-danger-block-bg: #fdf2f0;
+  --global-danger-block-text: #74251c;
+  --global-danger-block-title: #{$ks-stamp-light};
 
   #back-to-top {
     color: var(--global-back-to-top-text-color);
@@ -76,43 +68,64 @@
   }
 }
 
+/*! purgecss start ignore */
+:root {
+  .theme-icon-system,
+  #light-toggle-system {
+    display: inline-flex;
+  }
+
+  .theme-icon-dark,
+  .theme-icon-light,
+  #light-toggle-dark,
+  #light-toggle-light {
+    display: none;
+  }
+
+  .only-light {
+    display: block;
+  }
+
+  .only-dark {
+    display: none;
+  }
+}
+
 html[data-theme="dark"] {
   color-scheme: dark;
-  --global-bg-color: #{$grey-color-dark};
-  --global-code-bg-color: #{$code-bg-color-dark};
-  --global-text-color: #{$grey-color-light};
-  --global-text-color-light: #{$grey-color};
-  --global-theme-color: #{$cyan-color};
-  --global-hover-color: #{$cyan-color};
-  --global-hover-text-color: #{$white-color};
-  --global-footer-bg-color: #{$grey-color-light};
-  --global-footer-text-color: #{$grey-color-dark};
-  --global-footer-link-color: #{$black-color};
-  --global-distill-app-color: #{$grey-color-light};
-  --global-divider-color: #424246;
-  --global-card-bg-color: #{$grey-900};
-  --global-back-to-top-bg-color: rgba(
-    #{color.channel($white-color, "red", $space: rgb)},
-    #{color.channel($white-color, "green", $space: rgb)},
-    #{color.channel($white-color, "blue", $space: rgb)},
-    0.5
-  );
-  --global-back-to-top-text-color: #{$black-color};
-  --global-newsletter-bg-color: #{$grey-color-light};
-  --global-newsletter-text-color: #{$grey-color-dark};
 
-  --global-tip-block: #42b983;
-  --global-tip-block-bg: #e2f5ec;
-  --global-tip-block-text: #215d42;
-  --global-tip-block-title: #359469;
-  --global-warning-block: #e7c000;
-  --global-warning-block-bg: #fff8d8;
-  --global-warning-block-text: #6b5900;
-  --global-warning-block-title: #b29400;
-  --global-danger-block: #c00;
-  --global-danger-block-bg: #ffe0e0;
-  --global-danger-block-text: #600;
-  --global-danger-block-title: #c00;
+  --ks-bg: #{$ks-bg-dark};
+  --ks-surface: #{$ks-surface-dark};
+  --ks-text: #{$ks-text-dark};
+  --ks-text-muted: #{$ks-text-muted-dark};
+  --ks-border: #{$ks-border-dark};
+  --ks-accent: #{$ks-accent-dark};
+  --ks-accent-fg: #121417;
+  --ks-stamp: #{$ks-stamp-dark};
+
+  --global-bg-color: #{$ks-bg-dark};
+  --global-code-bg-color: #{$code-bg-color-dark};
+  --global-text-color: #{$ks-text-dark};
+  --global-text-color-light: #{$ks-text-muted-dark};
+  --global-theme-color: #{$ks-accent-dark};
+  --global-hover-color: #{$ks-accent-dark};
+  --global-hover-text-color: #{$ks-bg-dark};
+  --global-footer-bg-color: #{$ks-bg-dark};
+  --global-footer-text-color: #{$ks-text-muted-dark};
+  --global-footer-link-color: #{$ks-accent-dark};
+  --global-distill-app-color: #{$ks-text-dark};
+  --global-divider-color: #{$ks-border-dark};
+  --global-card-bg-color: #{$ks-surface-dark};
+  --global-highlight-color: #{$ks-stamp-dark};
+  --global-back-to-top-bg-color: rgba(
+    #{color.channel($ks-text-dark, "red", $space: rgb)},
+    #{color.channel($ks-text-dark, "green", $space: rgb)},
+    #{color.channel($ks-text-dark, "blue", $space: rgb)},
+    0.8
+  );
+  --global-back-to-top-text-color: #{$ks-bg-dark};
+  --global-newsletter-bg-color: #{$ks-surface-dark};
+  --global-newsletter-text-color: #{$ks-text-dark};
 
   .only-light {
     display: none;
@@ -124,18 +137,16 @@ html[data-theme="dark"] {
 }
 
 html[data-theme-setting="dark"] {
-  #light-toggle-system {
-    display: none;
-  }
-
-  #light-toggle-dark {
-    padding-left: 10px;
-    padding-top: 12px;
-    display: block;
-  }
-
+  .theme-icon-system,
+  .theme-icon-light,
+  #light-toggle-system,
   #light-toggle-light {
     display: none;
+  }
+
+  .theme-icon-dark,
+  #light-toggle-dark {
+    display: inline-flex;
   }
 
   #back-to-top {
@@ -145,17 +156,16 @@ html[data-theme-setting="dark"] {
 }
 
 html[data-theme-setting="light"] {
-  #light-toggle-system {
-    display: none;
-  }
-
+  .theme-icon-system,
+  .theme-icon-dark,
+  #light-toggle-system,
   #light-toggle-dark {
     display: none;
   }
 
+  .theme-icon-light,
   #light-toggle-light {
-    padding-left: 10px;
-    padding-top: 12px;
-    display: block;
+    display: inline-flex;
   }
 }
+/*! purgecss end ignore */

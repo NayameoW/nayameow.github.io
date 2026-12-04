@@ -83,18 +83,21 @@ let applyTheme = () => {
   // Updates the background of medium-zoom overlay.
   if (typeof medium_zoom !== "undefined") {
     medium_zoom.update({
-      background: getComputedStyle(document.documentElement).getPropertyValue("--global-bg-color") + "ee", // + 'ee' for trasparency.
+      background: getComputedStyle(document.documentElement).getPropertyValue("--global-bg-color").trim() + "ee",
     });
   }
 };
 
 let setHighlight = (theme) => {
+  const lightEl = document.getElementById("highlight_theme_light");
+  const darkEl = document.getElementById("highlight_theme_dark");
+  if (!lightEl || !darkEl) return;
   if (theme == "dark") {
-    document.getElementById("highlight_theme_light").media = "none";
-    document.getElementById("highlight_theme_dark").media = "";
+    lightEl.media = "none";
+    darkEl.media = "";
   } else {
-    document.getElementById("highlight_theme_dark").media = "none";
-    document.getElementById("highlight_theme_light").media = "";
+    darkEl.media = "none";
+    lightEl.media = "";
   }
 };
 
@@ -282,12 +285,13 @@ let initTheme = () => {
 
   setThemeSetting(themeSetting);
 
-  // Add event listener to the theme toggle button.
+  // Add event listener to all theme toggle buttons (desktop rail + mobile bar).
   document.addEventListener("DOMContentLoaded", function () {
-    const mode_toggle = document.getElementById("light-toggle");
-
-    mode_toggle.addEventListener("click", function () {
-      toggleThemeSetting();
+    const toggles = document.querySelectorAll("[data-theme-toggle], #light-toggle");
+    toggles.forEach((btn) => {
+      btn.addEventListener("click", function () {
+        toggleThemeSetting();
+      });
     });
   });
 

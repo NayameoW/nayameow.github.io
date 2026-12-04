@@ -1,0 +1,64 @@
+{% assign is_home = false %}
+{% if page.permalink == '/' or page.url == '/' or page.url == '/index.html' %}
+  {% assign is_home = true %}
+{% endif %}
+{% assign is_pubs = false %}
+{% if page.url contains '/publications' %}
+  {% assign is_pubs = true %}
+{% endif %}
+{% assign is_photo = false %}
+{% if page.url contains '/photography' %}
+  {% assign is_photo = true %}
+{% endif %}
+
+<aside class="ks-sidebar" aria-label="Profile and navigation">
+  <div class="ks-sidebar-top">
+    <a class="ks-avatar" href="{{ '/' | relative_url }}" aria-label="{{ site.first_name }} {{ site.last_name }} home">
+      {% include figure.liquid loading="eager" path="assets/img/prof_pic.jpg" sizes="240px" alt="Tiancheng Xing at Funamizaka, Otaru" cache_bust=true %}
+    </a>
+
+    <div class="ks-identity">
+      <a class="ks-name" href="{{ '/' | relative_url }}">{{ site.first_name }} {{ site.last_name }}</a>
+      <div class="ks-name-cn">邢天骋</div>
+      <p class="ks-affiliation">
+        Ph.D. Student · School of Computing<br>
+        <a href="https://www.isct.ac.jp/en" target="_blank" rel="noopener">Institute of Science Tokyo</a>
+      </p>
+    </div>
+
+    <nav class="ks-nav" aria-label="Main navigation">
+      <a href="{{ '/' | relative_url }}" class="ks-nav-link {% if is_home %}is-active{% endif %}" {% if is_home %}aria-current="page"{% endif %}>
+        <span class="ks-nav-num">01</span>
+        <span class="ks-nav-sep">/</span>
+        <span>About</span>
+      </a>
+      <a href="{{ '/publications/' | relative_url }}" class="ks-nav-link {% if is_pubs %}is-active{% endif %}" {% if is_pubs %}aria-current="page"{% endif %}>
+        <span class="ks-nav-num">02</span>
+        <span class="ks-nav-sep">/</span>
+        <span>Publications</span>
+      </a>
+      <a href="{{ '/photography/' | relative_url }}" class="ks-nav-link {% if is_photo %}is-active{% endif %}" {% if is_photo %}aria-current="page"{% endif %}>
+        <span class="ks-nav-num">03</span>
+        <span class="ks-nav-sep">/</span>
+        <span>Photography</span>
+      </a>
+    </nav>
+
+    <div class="ks-socials" aria-label="External profiles">
+      {% include social.liquid %}
+    </div>
+  </div>
+
+  {% if site.enable_darkmode %}
+    <div class="ks-sidebar-bottom">
+      <button class="ks-theme-btn" type="button" data-theme-toggle aria-label="Toggle color theme" title="Toggle color theme (System / Light / Dark)">
+        <i class="ti ti-sun-moon theme-icon-system" aria-hidden="true"></i>
+        <span class="ks-theme-label theme-icon-system">System</span>
+        <i class="ti ti-moon-filled theme-icon-dark" aria-hidden="true"></i>
+        <span class="ks-theme-label theme-icon-dark">Dark</span>
+        <i class="ti ti-sun-filled theme-icon-light" aria-hidden="true"></i>
+        <span class="ks-theme-label theme-icon-light">Light</span>
+      </button>
+    </div>
+  {% endif %}
+</aside>

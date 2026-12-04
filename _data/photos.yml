@@ -1,0 +1,16 @@
+# Photography portfolio entries
+# Place images under assets/img/photography/ and add entries below.
+# Fields:
+#   file     - filename inside assets/img/photography/
+#   title    - short caption title
+#   location - city or spot name
+#   series   - category for gallery filter (hidden automatically when <= 1 unique series)
+#   meta     - optional film stock, focal length, or season
+#   featured - true to appear in the homepage "Through the Lens" strip (up to 3)
+
+- file: funamizaka_otaru.jpg
+  title: Funamizaka Slope
+  location: Otaru, Hokkaido
+  series: Hokkaido
+  meta: Winter · 35mm
+  featured: true

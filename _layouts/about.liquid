@@ -1,80 +1,85 @@
 ---
 layout: default
 ---
-<div class="post">
-  <header class="post-header">
-    <h1 class="post-title">
-      {% if site.title == 'blank' %}
-        <span class="font-weight-bold">{{ site.first_name }}</span> {{ site.middle_name }}
-        {{ site.last_name }}
-      {% else %}
-        {{ site.title }}
-      {% endif %}
-    </h1>
-    <p class="desc">{{ page.subtitle }}</p>
-  </header>
-
-  <article>
-    {% if page.profile %}
-      <div class="profile float-{% if page.profile.align == 'left' %}left{% else %}right{% endif %}">
-        {% if page.profile.image %}
-          {% assign profile_image_path = page.profile.image | prepend: 'assets/img/' %}
-          {% if page.profile.image_circular %}
-            {% assign profile_image_class = 'img-fluid z-depth-1 rounded-circle' %}
-          {% else %}
-            {% assign profile_image_class = 'img-fluid z-depth-1
-      rounded' %}
-          {% endif %}
-          {% capture sizes %}(min-width: {{ site.max_width }}) {{ site.max_width | minus: 30 | times: 0.3}}px, (min-width: 576px)
-      30vw, 95vw"{% endcapture %}
-          {%
-            include figure.liquid loading="eager" path=profile_image_path class=profile_image_class sizes=sizes alt=page.profile.image
-            cache_bust=true
-          %}
-        {% endif %}
-        {% if page.profile.more_info %}
-          <div class="more-info">{{ page.profile.more_info }}</div>
-        {% endif %}
-      </div>
-    {% endif %}
-
-    <div class="clearfix">{{ content }}</div>
-
-    <!-- News -->
-    {% if page.announcements and page.announcements.enabled %}
-      <h2>
-        <a href="{{ '/news/' | relative_url }}" style="color: inherit">news</a>
-      </h2>
-      {% include news.liquid limit=true %}
-    {% endif %}
-
-    <!-- Latest posts -->
-    {% if page.latest_posts and page.latest_posts.enabled %}
-      <h2>
-        <a href="{{ '/blog/' | relative_url }}" style="color: inherit">latest posts</a>
-      </h2>
-      {% include latest_posts.liquid %}
-    {% endif %}
-
-    <!-- Selected papers -->
-    {% if page.selected_papers %}
-      <h2>
-        <a href="{{ '/publications/' | relative_url }}" style="color: inherit">selected publications</a>
-      </h2>
-      {% include selected_papers.liquid %}
-    {% endif %}
-
-    <!-- Social -->
-    {% if page.social %}
-      <div class="social">
-        <div class="contact-icons">{% include social.liquid %}</div>
-
-        <div class="contact-note">{{ site.contact_note }}</div>
-      </div>
-    {% endif %}
-
-    {% if site.newsletter and site.newsletter.enabled and site.footer_fixed %}
-      {% include newsletter.liquid center=true %}
-    {% endif %}
-  </article>
+<!-- Mobile compact profile card (< 960px only) -->
+<div class="ks-mobile-profile">
+  <div class="ks-mobile-avatar">
+    {% include figure.liquid loading="eager" path="assets/img/prof_pic.jpg" sizes="140px" alt="Tiancheng Xing at Funamizaka, Otaru" cache_bust=true %}
+  </div>
+  <div class="ks-mobile-identity">
+    <div class="ks-name">{{ site.first_name }} {{ site.last_name }} <span class="ks-name-cn">邢天骋</span></div>
+    <p class="ks-affiliation">Ph.D. Student · <a href="https://www.isct.ac.jp/en" target="_blank" rel="noopener">Institute of Science Tokyo</a></p>
+    <div class="ks-socials" aria-label="External profiles">
+      {% include social.liquid %}
+    </div>
+  </div>
 </div>
+
+<!-- Subtle trajectory metadata bar -->
+<div class="ks-top-meta">
+  <span>NJU &rarr; NUS &rarr; Science Tokyo</span>
+  <span>Tokyo, Japan</span>
+</div>
+
+<!-- 01 / Overview -->
+<section class="ks-section" aria-labelledby="section-overview">
+  <div class="ks-section-head">
+    <h1 class="ks-section-label" id="section-overview"><span class="ks-num">01</span> / Overview</h1>
+  </div>
+
+  <div class="ks-bio">
+    {{ content }}
+  </div>
+
+  {% if page.interests %}
+    <div class="ks-interests" aria-label="Research interests">
+      {% for topic in page.interests %}
+        <span class="ks-tag">{{ topic }}</span>
+      {% endfor %}
+    </div>
+  {% endif %}
+
+  {% if page.collaboration_email %}
+    <div class="ks-collab">
+      <span class="ks-collab-label">Open to Collaboration</span>
+      Interested in working together? Please
+      <a href="mailto:{{ page.collaboration_email }}">email me</a>
+      with a brief description of the project or topic.
+    </div>
+  {% endif %}
+</section>
+
+<!-- 02 / News -->
+{% if page.announcements and page.announcements.enabled %}
+  <section class="ks-section" aria-labelledby="section-news">
+    <div class="ks-section-head">
+      <h2 class="ks-section-label" id="section-news"><span class="ks-num">02</span> / News</h2>
+    </div>
+    {% include news.liquid limit=true %}
+  </section>
+{% endif %}
+
+<!-- 03 / Selected Publications -->
+{% if page.selected_papers %}
+  <section class="ks-section" aria-labelledby="section-publications">
+    <div class="ks-section-head">
+      <h2 class="ks-section-label" id="section-publications"><span class="ks-num">03</span> / Selected Publications</h2>
+      <a class="ks-section-more" href="{{ '/publications/' | relative_url }}">All Publications &rarr;</a>
+    </div>
+    {% include selected_papers.liquid %}
+  </section>
+{% endif %}
+
+<!-- 04 / Through the Lens -->
+{% if page.photography_preview and site.data.photos %}
+  {% assign featured_photos = site.data.photos | where: 'featured', true %}
+  {% if featured_photos.size > 0 %}
+    <section class="ks-section" aria-labelledby="section-photography">
+      <div class="ks-section-head">
+        <h2 class="ks-section-label" id="section-photography"><span class="ks-num">04</span> / Through the Lens</h2>
+        <a class="ks-section-more" href="{{ '/photography/' | relative_url }}">Gallery &rarr;</a>
+      </div>
+      {% include photo_grid.liquid mode="strip" limit=3 %}
+    </section>
+  {% endif %}
+{% endif %}

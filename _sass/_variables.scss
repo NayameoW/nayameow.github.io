@@ -32,10 +32,27 @@ $grey-900: #212529;
 $white-color: #ffffff !default;
 $black-color: #000000 !default;
 
+// Kyoto Swiss Palette
+$ks-bg-light: #ffffff !default;
+$ks-surface-light: #fafafa !default;
+$ks-text-light: #111315 !default;
+$ks-text-muted-light: #6b7280 !default;
+$ks-border-light: #eaecef !default;
+$ks-accent-light: #1d3557 !default;
+$ks-stamp-light: #c44536 !default;
+
+$ks-bg-dark: #121417 !default;
+$ks-surface-dark: #181b20 !default;
+$ks-text-dark: #ecedf0 !default;
+$ks-text-muted-dark: #8b929e !default;
+$ks-border-dark: #272b33 !default;
+$ks-accent-dark: #84a9d4 !default;
+$ks-stamp-dark: #df6b5b !default;
+
 // Theme colors
 
-$code-bg-color-light: rgba($purple-color, 0.05);
-$code-bg-color-dark: #2c3237 !default;
+$code-bg-color-light: #f4f6f8 !default;
+$code-bg-color-dark: #1e2229 !default;
 
 // Font awesome location
 $fa-font-path: "../webfonts";
