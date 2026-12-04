@@ -16,13 +16,6 @@ ninja.data = [{
           handler: () => {
             window.location.href = "/publications/";
           },
-        },{id: "nav-photography",
-          title: "Photography",
-          description: "Quiet corners, winter slopes, and city walks — shot across Japan and beyond.",
-          section: "Navigation",
-          handler: () => {
-            window.location.href = "/photography/";
-          },
         },{id: "books-the-godfather",
           title: 'The Godfather',
           description: "",
