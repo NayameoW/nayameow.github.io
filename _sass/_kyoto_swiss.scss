@@ -16,8 +16,8 @@ body.ks-body {
   background-color: var(--ks-bg);
   color: var(--ks-text);
   font-family: var(--ks-font-sans);
-  font-size: 0.9375rem;
-  line-height: 1.7;
+  font-size: 1rem;
+  line-height: 1.72;
   overflow-x: hidden;
 
   h1,
@@ -58,11 +58,11 @@ body.ks-body {
 // =============================================================================
 
 .ks-shell {
-  max-width: 1080px;
+  max-width: 1360px;
   margin: 0 auto;
   min-height: 100vh;
   display: grid;
-  grid-template-columns: 264px minmax(0, 1fr);
+  grid-template-columns: 288px minmax(0, 1fr);
   background-color: var(--ks-bg);
 }
 
@@ -73,14 +73,14 @@ body.ks-body {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  padding: 2.5rem 1.75rem 1.75rem 1.75rem;
+  padding: 2.75rem 2rem 2rem 2rem;
   background-color: var(--ks-surface);
   border-left: 1px solid var(--ks-border);
   border-right: 1px solid var(--ks-border);
   overflow-y: auto;
 }
 
-@media (max-width: 1080px) {
+@media (max-width: 1360px) {
   .ks-sidebar {
     border-left: none;
   }
@@ -128,7 +128,7 @@ body.ks-body {
 
 .ks-name {
   display: block;
-  font-size: 1.18rem;
+  font-size: 1.28rem;
   font-weight: 600;
   line-height: 1.25;
   letter-spacing: -0.02em;
@@ -140,14 +140,14 @@ body.ks-body {
 }
 
 .ks-name-cn {
-  font-size: 0.82rem;
+  font-size: 0.88rem;
   color: var(--ks-text-muted);
   margin-top: 0.15rem;
-  margin-bottom: 0.65rem;
+  margin-bottom: 0.7rem;
 }
 
 .ks-affiliation {
-  font-size: 0.8rem;
+  font-size: 0.84rem;
   line-height: 1.55;
   color: var(--ks-text-muted);
   margin: 0;
@@ -176,11 +176,11 @@ body.ks-body {
 .ks-nav-link {
   display: flex;
   align-items: baseline;
-  gap: 0.4rem;
+  gap: 0.45rem;
   font-family: var(--ks-font-mono);
-  font-size: 0.78rem;
+  font-size: 0.84rem;
   color: var(--ks-text-muted) !important;
-  padding: 0.22rem 0;
+  padding: 0.25rem 0;
   letter-spacing: 0.01em;
 
   &:hover {
@@ -417,14 +417,14 @@ body.ks-body {
 
 .ks-main {
   min-width: 0;
-  padding: 2.5rem 3.25rem 3rem 3.25rem;
+  padding: 2.75rem 3.75rem 3.5rem 3.75rem;
   display: flex;
   flex-direction: column;
 }
 
 .ks-main-inner {
   width: 100%;
-  max-width: 720px;
+  max-width: 960px;
   flex: 1;
 }
 
@@ -551,12 +551,12 @@ body.ks-body {
 
 // Overview bio, research tags & collaboration strip
 .ks-bio {
-  font-size: 0.94rem;
+  font-size: 1rem;
   line-height: 1.78;
   color: var(--ks-text);
 
   p {
-    margin-bottom: 0.95rem;
+    margin-bottom: 1rem;
 
     &:last-child {
       margin-bottom: 0;
@@ -576,36 +576,36 @@ body.ks-body {
 .ks-interests {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.5rem;
-  margin-top: 1.15rem;
-  margin-bottom: 1.25rem;
+  gap: 0.55rem;
+  margin-top: 1.2rem;
+  margin-bottom: 1.3rem;
 }
 
 .ks-tag {
   font-family: var(--ks-font-mono);
-  font-size: 0.74rem;
+  font-size: 0.78rem;
   color: var(--ks-text);
   background-color: var(--ks-surface);
   border: 1px solid var(--ks-border);
   border-radius: 3px;
-  padding: 0.25rem 0.65rem;
+  padding: 0.28rem 0.72rem;
   line-height: 1.4;
 }
 
 .ks-collab {
   border-left: 2px solid var(--ks-stamp);
   background-color: var(--ks-surface);
-  padding: 0.7rem 1rem;
-  font-size: 0.84rem;
-  line-height: 1.6;
+  padding: 0.75rem 1.05rem;
+  font-size: 0.9rem;
+  line-height: 1.65;
   color: var(--ks-text);
 
   .ks-collab-label {
     font-family: var(--ks-font-mono);
-    font-size: 0.76rem;
+    font-size: 0.8rem;
     font-weight: 500;
     color: var(--ks-accent);
-    margin-right: 0.35rem;
+    margin-right: 0.4rem;
   }
 
   a {
@@ -632,18 +632,18 @@ body.ks-body {
 
 .ks-news-item {
   display: grid;
-  grid-template-columns: 76px minmax(0, 1fr);
-  gap: 1rem;
-  padding: 0.65rem 0;
+  grid-template-columns: 84px minmax(0, 1fr);
+  gap: 1.1rem;
+  padding: 0.72rem 0;
   border-bottom: 1px solid var(--ks-border);
   align-items: baseline;
-  font-size: 0.88rem;
+  font-size: 0.94rem;
   line-height: 1.6;
 }
 
 .ks-news-date {
   font-family: var(--ks-font-mono);
-  font-size: 0.75rem;
+  font-size: 0.8rem;
   color: var(--ks-text-muted);
   font-variant-numeric: tabular-nums;
 }
@@ -737,7 +737,7 @@ body.ks-body {
 
     li {
       margin-bottom: 0;
-      padding: 1.05rem 0;
+      padding: 1.35rem 0;
       border-bottom: 1px solid var(--ks-border);
 
       &:last-child {
@@ -746,26 +746,26 @@ body.ks-body {
 
       .ks-pub-row {
         display: grid;
-        grid-template-columns: 78px minmax(0, 1fr) 118px;
-        gap: 1.1rem;
-        align-items: start;
+        grid-template-columns: 300px minmax(0, 1fr);
+        gap: 1.75rem;
+        align-items: center;
       }
 
       .ks-pub-row.no-thumb {
-        grid-template-columns: 78px minmax(0, 1fr);
+        grid-template-columns: minmax(0, 1fr);
       }
 
-      .ks-pub-venue-col {
-        padding-top: 0.15rem;
+      .ks-pub-venue-row {
+        margin-bottom: 0.45rem;
       }
 
       .ks-badge {
         display: inline-block;
         font-family: var(--ks-font-mono);
-        font-size: 0.69rem;
+        font-size: 0.72rem;
         font-weight: 500;
         line-height: 1.3;
-        padding: 0.2rem 0.5rem;
+        padding: 0.2rem 0.55rem;
         border-radius: 3px;
         letter-spacing: 0.02em;
         text-decoration: none;
@@ -793,18 +793,18 @@ body.ks-body {
       }
 
       .title {
-        font-size: 0.94rem;
+        font-size: 1.04rem;
         font-weight: 500;
         line-height: 1.45;
         color: var(--ks-text);
-        margin-bottom: 0.3rem;
+        margin-bottom: 0.35rem;
       }
 
       .author {
-        font-size: 0.82rem;
+        font-size: 0.875rem;
         line-height: 1.55;
         color: var(--ks-text-muted);
-        margin-bottom: 0.25rem;
+        margin-bottom: 0.3rem;
 
         > em {
           font-style: normal;
@@ -826,10 +826,10 @@ body.ks-body {
       }
 
       .periodical {
-        font-size: 0.78rem;
+        font-size: 0.82rem;
         color: var(--ks-text-muted);
-        line-height: 1.45;
-        margin-bottom: 0.5rem;
+        line-height: 1.48;
+        margin-bottom: 0.55rem;
 
         em {
           font-style: italic;
@@ -839,12 +839,12 @@ body.ks-body {
       .links {
         display: flex;
         flex-wrap: wrap;
-        gap: 0.4rem;
-        margin-top: 0.35rem;
+        gap: 0.45rem;
+        margin-top: 0.4rem;
 
         a.btn {
           font-family: var(--ks-font-mono);
-          font-size: 0.7rem;
+          font-size: 0.74rem;
           font-weight: 400;
           line-height: 1.25;
           text-transform: none;
@@ -853,7 +853,7 @@ body.ks-body {
           background-color: var(--ks-surface);
           border: 1px solid var(--ks-border);
           border-radius: 3px;
-          padding: 0.2rem 0.55rem;
+          padding: 0.24rem 0.62rem;
           margin: 0;
           box-shadow: none !important;
           cursor: pointer;
@@ -871,26 +871,39 @@ body.ks-body {
       }
 
       .ks-pub-thumb {
-        width: 118px;
-        aspect-ratio: 16 / 10;
+        width: 100%;
+        min-height: 148px;
+        max-height: 215px;
+        padding: 0.5rem;
         border: 1px solid var(--ks-border);
-        border-radius: 3px;
-        overflow: hidden;
+        border-radius: 4px;
         background-color: #ffffff;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+        transition: border-color 0.18s ease, box-shadow 0.18s ease;
+
+        &:hover {
+          border-color: var(--ks-accent);
+          box-shadow: 0 4px 14px rgba(17, 19, 21, 0.06);
+        }
 
         figure,
         picture {
           margin: 0;
           padding: 0;
           width: 100%;
-          height: 100%;
-          display: block;
+          display: flex;
+          align-items: center;
+          justify-content: center;
         }
 
         img.preview {
           width: 100%;
-          height: 100%;
-          object-fit: cover;
+          height: auto;
+          max-height: 196px;
+          object-fit: contain;
           display: block;
           box-shadow: none !important;
           border-radius: 0 !important;
@@ -898,7 +911,7 @@ body.ks-body {
           transition: transform 0.2s ease;
 
           &:hover {
-            transform: scale(1.03);
+            transform: scale(1.015);
           }
         }
       }
@@ -910,7 +923,7 @@ body.ks-body {
           margin: 0.6rem 0 0 0;
           padding: 0.75rem 0.9rem;
           font-family: var(--ks-font-mono);
-          font-size: 0.74rem;
+          font-size: 0.76rem;
           line-height: 1.5;
           background-color: var(--ks-surface);
           color: var(--ks-text);
@@ -923,17 +936,23 @@ body.ks-body {
   }
 }
 
-@media (max-width: 680px) {
+@media (max-width: 1180px) {
+  .publications ol.bibliography li .ks-pub-row {
+    grid-template-columns: 240px minmax(0, 1fr);
+    gap: 1.35rem;
+  }
+}
+
+@media (max-width: 720px) {
   .publications ol.bibliography li {
     .ks-pub-row {
       grid-template-columns: minmax(0, 1fr);
-      gap: 0.55rem;
+      gap: 0.85rem;
     }
 
     .ks-pub-thumb {
-      width: 100%;
-      max-width: 240px;
-      margin-top: 0.25rem;
+      min-height: auto;
+      max-height: 240px;
     }
   }
 }
@@ -945,11 +964,11 @@ body.ks-body {
 .ks-photo-strip {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 0.95rem;
+  gap: 1.15rem;
 
   &[data-count="1"] {
     grid-template-columns: minmax(0, 1fr);
-    max-width: 300px;
+    max-width: 360px;
   }
 
   &[data-count="2"] {
@@ -1048,11 +1067,11 @@ body.ks-body {
 
 .ks-gallery-masonry {
   column-count: 2;
-  column-gap: 1.5rem;
+  column-gap: 1.75rem;
 
   &[data-count="1"] {
     column-count: 1;
-    max-width: 440px;
+    max-width: 520px;
   }
 }
 

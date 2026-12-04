@@ -6,39 +6,59 @@
 {% endif %}
 
 <div class="ks-pub-row{% unless has_thumb %} no-thumb{% endunless %}">
-  <!-- Column 1: Venue / Year badge -->
-  <div class="ks-pub-venue-col">
-    {%- if entry.abbr -%}
-      {% assign venue_data = site.data.venues[entry.abbr] %}
-      {% assign is_preprint = false %}
-      {% if entry.abbr == 'preprint' or venue_data.preprint %}
-        {% assign is_preprint = true %}
-      {% endif %}
-      {% assign short_year = entry.year | append: '' | slice: -2, 2 %}
-      {% if is_preprint %}
-        {% if entry.arxiv %}
-          {% assign badge_label = 'arXiv' %}
-        {% else %}
-          {% assign badge_label = 'Preprint' %}
-        {% endif %}
-        <span class="ks-badge ks-badge-preprint">{{ badge_label }}</span>
+  <!-- Column 1: Paper preview figure (prominent, uncropped) -->
+  {% if has_thumb %}
+    <div class="ks-pub-thumb">
+      {% if entry.preview contains '://' %}
+        <img class="preview" src="{{ entry.preview }}" alt="{{ entry.title | escape }}" data-zoomable>
       {% else %}
-        {% capture badge_label %}{{ entry.abbr }}{% if short_year != blank %} '{{ short_year }}{% endif %}{% endcapture %}
-        <span class="ks-badge ks-badge-venue">
-          {% if venue_data and venue_data.url %}
-            <a href="{{ venue_data.url }}" target="_blank" rel="noopener">{{ badge_label }}</a>
-          {% else %}
-            {{ badge_label }}
-          {% endif %}
-        </span>
+        {% assign entry_path = entry.preview | prepend: 'assets/img/publication_preview/' %}
+        {%
+          include figure.liquid
+          loading="lazy"
+          path=entry_path
+          sizes="(min-width: 960px) 320px, 95vw"
+          class="preview"
+          zoomable=true
+          avoid_scaling=true
+          alt=entry.title
+        %}
       {% endif %}
-    {%- elsif entry.year -%}
-      <span class="ks-badge ks-badge-preprint">{{ entry.year }}</span>
-    {%- endif -%}
-  </div>
+    </div>
+  {% endif %}
 
-  <!-- Column 2: Title, Authors, Venue, Action links & Expandable blocks -->
+  <!-- Column 2: Venue badge, Title, Authors, Venue, Action links & Expandable blocks -->
   <div id="{{ entry.key }}" class="ks-pub-main">
+    <div class="ks-pub-venue-row">
+      {%- if entry.abbr -%}
+        {% assign venue_data = site.data.venues[entry.abbr] %}
+        {% assign is_preprint = false %}
+        {% if entry.abbr == 'preprint' or venue_data.preprint %}
+          {% assign is_preprint = true %}
+        {% endif %}
+        {% assign short_year = entry.year | append: '' | slice: -2, 2 %}
+        {% if is_preprint %}
+          {% if entry.arxiv %}
+            {% assign badge_label = 'arXiv' %}
+          {% else %}
+            {% assign badge_label = 'Preprint' %}
+          {% endif %}
+          <span class="ks-badge ks-badge-preprint">{{ badge_label }}</span>
+        {% else %}
+          {% capture badge_label %}{{ entry.abbr }}{% if short_year != blank %} '{{ short_year }}{% endif %}{% endcapture %}
+          <span class="ks-badge ks-badge-venue">
+            {% if venue_data and venue_data.url %}
+              <a href="{{ venue_data.url }}" target="_blank" rel="noopener">{{ badge_label }}</a>
+            {% else %}
+              {{ badge_label }}
+            {% endif %}
+          </span>
+        {% endif %}
+      {%- elsif entry.year -%}
+        <span class="ks-badge ks-badge-preprint">{{ entry.year }}</span>
+      {%- endif -%}
+    </div>
+
     <div class="title">{{ entry.title }}</div>
 
     <div class="author">
@@ -246,25 +266,4 @@
       </div>
     {% endif %}
   </div>
-
-  <!-- Column 3: Paper preview thumbnail -->
-  {% if has_thumb %}
-    <div class="ks-pub-thumb">
-      {% if entry.preview contains '://' %}
-        <img class="preview" src="{{ entry.preview }}" alt="{{ entry.title | escape }}" data-zoomable>
-      {% else %}
-        {% assign entry_path = entry.preview | prepend: 'assets/img/publication_preview/' %}
-        {%
-          include figure.liquid
-          loading="lazy"
-          path=entry_path
-          sizes="240px"
-          class="preview"
-          zoomable=true
-          avoid_scaling=true
-          alt=entry.title
-        %}
-      {% endif %}
-    </div>
-  {% endif %}
 </div>
