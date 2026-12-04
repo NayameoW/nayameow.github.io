@@ -37,11 +37,13 @@
         <span class="ks-nav-sep">/</span>
         <span>Publications</span>
       </a>
-      <a href="{{ '/photography/' | relative_url }}" class="ks-nav-link {% if is_photo %}is-active{% endif %}" {% if is_photo %}aria-current="page"{% endif %}>
-        <span class="ks-nav-num">03</span>
-        <span class="ks-nav-sep">/</span>
-        <span>Photography</span>
-      </a>
+      {% if site.data.photos and site.data.photos.size > 0 %}
+        <a href="{{ '/photography/' | relative_url }}" class="ks-nav-link {% if is_photo %}is-active{% endif %}" {% if is_photo %}aria-current="page"{% endif %}>
+          <span class="ks-nav-num">03</span>
+          <span class="ks-nav-sep">/</span>
+          <span>Photography</span>
+        </a>
+      {% endif %}
     </nav>
 
     <div class="ks-socials" aria-label="External profiles">

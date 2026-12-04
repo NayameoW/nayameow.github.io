@@ -1,88 +1,76 @@
 {% assign all_photos = site.data.photos %}
 {% if all_photos and all_photos.size > 0 %}
-  {% if include.mode == 'strip' %}
-    {% assign strip_photos = all_photos | where: 'featured', true %}
-    {% assign strip_limit = include.limit | default: 3 %}
-    {% assign strip_count = strip_photos.size %}
-    {% if strip_count > strip_limit %}
-      {% assign strip_count = strip_limit %}
-    {% endif %}
-    {% if strip_count > 0 %}
-      <div class="ks-photo-strip" data-count="{{ strip_count }}">
-        {% for photo in strip_photos limit: strip_limit %}
-          {% assign photo_path = photo.file | prepend: 'assets/img/photography/' %}
-          {% capture photo_alt %}{{ photo.title }}{% if photo.location %} — {{ photo.location }}{% endif %}{% endcapture %}
-          <article class="ks-photo-strip-item">
-            <div class="ks-photo-mat">
-              {% include figure.liquid loading="lazy" path=photo_path sizes="(min-width: 960px) 240px, 90vw" zoomable=true alt=photo_alt %}
-            </div>
-            <div class="ks-photo-meta">
-              <span class="ks-photo-title">{{ photo.location | default: photo.title }}</span>
-              {% if photo.meta %}
-                <span class="ks-photo-sub">{{ photo.meta }}</span>
-              {% endif %}
-            </div>
-          </article>
-        {% endfor %}
-      </div>
-    {% endif %}
-  {% else %}
-    {% assign unique_series = all_photos | map: 'series' | compact | uniq %}
-    {% if unique_series.size > 1 %}
-      <div class="ks-gallery-filters" role="group" aria-label="Filter photographs by series">
-        <button class="ks-filter-btn" type="button" data-filter="all" aria-pressed="true">All</button>
-        {% for s in unique_series %}
-          <button class="ks-filter-btn" type="button" data-filter="{{ s | escape }}" aria-pressed="false">{{ s }}</button>
-        {% endfor %}
-      </div>
-    {% endif %}
-
-    <div class="ks-gallery-masonry" data-count="{{ all_photos.size }}">
-      {% for photo in all_photos %}
-        {% assign photo_path = photo.file | prepend: 'assets/img/photography/' %}
-        {% assign frame_idx = forloop.index %}
-        {% if frame_idx < 10 %}
-          {% assign frame_num = frame_idx | prepend: '0' %}
-        {% else %}
-          {% assign frame_num = frame_idx %}
-        {% endif %}
-        {% capture photo_alt %}{{ photo.title }}{% if photo.location %} — {{ photo.location }}{% endif %}{% endcapture %}
-        <article class="ks-photo-card" data-series="{{ photo.series | escape }}">
-          <div class="ks-photo-mat">
-            {% include figure.liquid loading="lazy" path=photo_path sizes="(min-width: 960px) 360px, 95vw" zoomable=true alt=photo_alt %}
-          </div>
-          <div class="ks-photo-meta">
-            <span class="ks-photo-title">{{ frame_num }} &middot; {{ photo.title }}{% if photo.location %}, {{ photo.location }}{% endif %}</span>
-            {% if photo.meta %}
-              <span class="ks-photo-sub">{{ photo.meta }}</span>
-            {% endif %}
-          </div>
-        </article>
-      {% endfor %}
-    </div>
-
-    {% if unique_series.size > 1 %}
-      <script>
-        (function () {
-          var buttons = document.querySelectorAll('.ks-filter-btn');
-          var cards = document.querySelectorAll('.ks-photo-card');
-          if (!buttons.length || !cards.length) return;
-          buttons.forEach(function (btn) {
-            btn.addEventListener('click', function () {
-              var target = btn.getAttribute('data-filter');
-              buttons.forEach(function (b) {
-                b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
-              });
-              cards.forEach(function (card) {
-                var series = card.getAttribute('data-series');
-                card.hidden = target !== 'all' && series !== target;
-              });
-            });
-          });
-        })();
-      </script>
-    {% endif %}
-  {% endif %}
+{% if include.mode == 'strip' %}
+{% assign strip_photos = all_photos | where: 'featured', true %}
+{% assign strip_limit = include.limit | default: 3 %}
+{% assign strip_count = strip_photos.size %}
+{% if strip_count > strip_limit %}{% assign strip_count = strip_limit %}{% endif %}
+{% if strip_count > 0 %}
+<div class="ks-photo-strip" data-count="{{ strip_count }}">
+{% for photo in strip_photos limit: strip_limit %}
+{% assign photo_path = photo.file | prepend: 'assets/img/photography/' %}
+{% capture photo_alt %}{{ photo.title }}{% if photo.location %} — {{ photo.location }}{% endif %}{% endcapture %}
+<article class="ks-photo-strip-item">
+<div class="ks-photo-mat">
+{% include figure.liquid loading="lazy" path=photo_path sizes="(min-width: 960px) 320px, 90vw" zoomable=true alt=photo_alt %}
+</div>
+<div class="ks-photo-meta">
+<span class="ks-photo-title">{{ photo.location | default: photo.title }}</span>
+{% if photo.meta %}<span class="ks-photo-sub">{{ photo.meta }}</span>{% endif %}
+</div>
+</article>
+{% endfor %}
+</div>
+{% endif %}
 {% else %}
-  <p class="ks-page-desc">Photographs coming soon.</p>
+{% assign unique_series = all_photos | map: 'series' | compact | uniq %}
+{% if unique_series.size > 1 %}
+<div class="ks-gallery-filters" role="group" aria-label="Filter photographs by series">
+<button class="ks-filter-btn" type="button" data-filter="all" aria-pressed="true">All</button>
+{% for s in unique_series %}
+<button class="ks-filter-btn" type="button" data-filter="{{ s | escape }}" aria-pressed="false">{{ s }}</button>
+{% endfor %}
+</div>
+{% endif %}
+<div class="ks-gallery-masonry" data-count="{{ all_photos.size }}">
+{% for photo in all_photos %}
+{% assign photo_path = photo.file | prepend: 'assets/img/photography/' %}
+{% assign frame_idx = forloop.index %}
+{% if frame_idx < 10 %}{% assign frame_num = frame_idx | prepend: '0' %}{% else %}{% assign frame_num = frame_idx %}{% endif %}
+{% capture photo_alt %}{{ photo.title }}{% if photo.location %} — {{ photo.location }}{% endif %}{% endcapture %}
+<article class="ks-photo-card" data-series="{{ photo.series | escape }}">
+<div class="ks-photo-mat">
+{% include figure.liquid loading="lazy" path=photo_path sizes="(min-width: 960px) 460px, 95vw" zoomable=true alt=photo_alt %}
+</div>
+<div class="ks-photo-meta">
+<span class="ks-photo-title">{{ frame_num }} &middot; {{ photo.title }}{% if photo.location %}, {{ photo.location }}{% endif %}</span>
+{% if photo.meta %}<span class="ks-photo-sub">{{ photo.meta }}</span>{% endif %}
+</div>
+</article>
+{% endfor %}
+</div>
+{% if unique_series.size > 1 %}
+<script>
+(function () {
+  var buttons = document.querySelectorAll('.ks-filter-btn');
+  var cards = document.querySelectorAll('.ks-photo-card');
+  if (!buttons.length || !cards.length) return;
+  buttons.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var target = btn.getAttribute('data-filter');
+      buttons.forEach(function (b) {
+        b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
+      });
+      cards.forEach(function (card) {
+        var series = card.getAttribute('data-series');
+        card.hidden = target !== 'all' && series !== target;
+      });
+    });
+  });
+})();
+</script>
+{% endif %}
+{% endif %}
+{% else %}
+<p class="ks-page-desc">Photographs coming soon.</p>
 {% endif %}

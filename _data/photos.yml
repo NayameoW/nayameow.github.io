@@ -1,16 +1,16 @@
 # Photography portfolio entries
-# Place images under assets/img/photography/ and add entries below.
-# Fields:
-#   file     - filename inside assets/img/photography/
-#   title    - short caption title
-#   location - city or spot name
-#   series   - category for gallery filter (hidden automatically when <= 1 unique series)
-#   meta     - optional film stock, focal length, or season
-#   featured - true to appear in the homepage "Through the Lens" strip (up to 3)
+# When you are ready to publish photos:
+#   1. Place image files under assets/img/photography/
+#   2. Replace `[]` below with a YAML list of entries, e.g.:
+#
+# - file: otaru_slope.jpg
+#   title: Funamizaka Slope
+#   location: Otaru, Hokkaido
+#   series: Hokkaido
+#   meta: Winter · 35mm
+#   featured: true
+#
+# Both the "03 / Photography" navigation link and the homepage
+# "04 / Through the Lens" strip will appear automatically once entries exist.
 
-- file: funamizaka_otaru.jpg
-  title: Funamizaka Slope
-  location: Otaru, Hokkaido
-  series: Hokkaido
-  meta: Winter · 35mm
-  featured: true
+[]

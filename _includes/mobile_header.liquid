@@ -17,7 +17,9 @@
   <nav class="ks-mobile-nav" aria-label="Primary navigation">
     <a href="{{ '/' | relative_url }}" class="{% if is_home %}is-active{% endif %}" {% if is_home %}aria-current="page"{% endif %}>About</a>
     <a href="{{ '/publications/' | relative_url }}" class="{% if is_pubs %}is-active{% endif %}" {% if is_pubs %}aria-current="page"{% endif %}>Pubs</a>
-    <a href="{{ '/photography/' | relative_url }}" class="{% if is_photo %}is-active{% endif %}" {% if is_photo %}aria-current="page"{% endif %}>Photo</a>
+    {% if site.data.photos and site.data.photos.size > 0 %}
+      <a href="{{ '/photography/' | relative_url }}" class="{% if is_photo %}is-active{% endif %}" {% if is_photo %}aria-current="page"{% endif %}>Photo</a>
+    {% endif %}
     {% if site.enable_darkmode %}
       <button class="ks-theme-btn" type="button" data-theme-toggle aria-label="Toggle color theme" title="Toggle color theme">
         <i class="ti ti-sun-moon theme-icon-system" aria-hidden="true"></i>
