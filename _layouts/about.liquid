@@ -24,7 +24,7 @@ layout: default
 <!-- 01 / Overview -->
 <section class="ks-section" aria-labelledby="section-overview">
   <div class="ks-section-head">
-    <h1 class="ks-section-label" id="section-overview"><span class="ks-num">01</span> / Overview</h1>
+    <h1 class="ks-section-label" id="section-overview"><span class="ks-num">01</span><span class="ks-sep">/</span><span>Overview</span></h1>
   </div>
 
   <div class="ks-bio">
@@ -53,7 +53,7 @@ layout: default
 {% if page.announcements and page.announcements.enabled %}
   <section class="ks-section" aria-labelledby="section-news">
     <div class="ks-section-head">
-      <h2 class="ks-section-label" id="section-news"><span class="ks-num">02</span> / News</h2>
+      <h2 class="ks-section-label" id="section-news"><span class="ks-num">02</span><span class="ks-sep">/</span><span>News</span></h2>
     </div>
     {% include news.liquid limit=true %}
   </section>
@@ -63,7 +63,7 @@ layout: default
 {% if page.selected_papers %}
   <section class="ks-section" aria-labelledby="section-publications">
     <div class="ks-section-head">
-      <h2 class="ks-section-label" id="section-publications"><span class="ks-num">03</span> / Selected Publications</h2>
+      <h2 class="ks-section-label" id="section-publications"><span class="ks-num">03</span><span class="ks-sep">/</span><span>Selected Publications</span></h2>
       <a class="ks-section-more" href="{{ '/publications/' | relative_url }}">All Publications &rarr;</a>
     </div>
     {% include selected_papers.liquid %}
@@ -76,7 +76,7 @@ layout: default
   {% if featured_photos.size > 0 %}
     <section class="ks-section" aria-labelledby="section-photography">
       <div class="ks-section-head">
-        <h2 class="ks-section-label" id="section-photography"><span class="ks-num">04</span> / Through the Lens</h2>
+        <h2 class="ks-section-label" id="section-photography"><span class="ks-num">04</span><span class="ks-sep">/</span><span>Through the Lens</span></h2>
         <a class="ks-section-more" href="{{ '/photography/' | relative_url }}">Gallery &rarr;</a>
       </div>
       {% include photo_grid.liquid mode="strip" limit=3 %}
