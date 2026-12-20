@@ -1,5 +1,5 @@
 /*******************************************************************************
- * Themes — Kyoto Swiss (Gallery White / Darkroom Slate)
+ * Themes — Rhodes Archive (A1: Engineering Light / PRTS Dark)
  ******************************************************************************/
 
 @use "sass:color";
@@ -7,15 +7,24 @@
 :root {
   color-scheme: light;
 
-  // Kyoto Swiss semantic tokens
+  // Rhodes Archive semantic tokens
   --ks-bg: #{$ks-bg-light};
+  --ks-main-bg: #{$ks-main-bg-light};
   --ks-surface: #{$ks-surface-light};
+  --ks-card: #{$ks-card-light};
   --ks-text: #{$ks-text-light};
   --ks-text-muted: #{$ks-text-muted-light};
   --ks-border: #{$ks-border-light};
   --ks-accent: #{$ks-accent-light};
+  --ks-accent-text: #{$ks-accent-text-light};
   --ks-accent-fg: #ffffff;
   --ks-stamp: #{$ks-stamp-light};
+  --ks-amber: #{$ks-amber-light};
+  --ks-amber-bg: #{$ks-amber-bg-light};
+  --ks-badge-bg: #{$ks-badge-bg-light};
+  --ks-badge-fg: #{$ks-badge-fg-light};
+  --ks-grid-line: #{$ks-grid-light};
+  --ks-top-rule: linear-gradient(90deg, #181a1f 0 68%, #0098dc 68% 92%, #eab308 92% 100%);
   --ks-font-sans: "Inter", "Noto Sans SC", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --ks-font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
@@ -52,10 +61,10 @@
   --global-warning-block-bg: #fdf9eb;
   --global-warning-block-text: #5c4507;
   --global-warning-block-title: #946b06;
-  --global-danger-block: #{$ks-stamp-light};
+  --global-danger-block: #c44536;
   --global-danger-block-bg: #fdf2f0;
   --global-danger-block-text: #74251c;
-  --global-danger-block-title: #{$ks-stamp-light};
+  --global-danger-block-title: #c44536;
 
   #back-to-top {
     color: var(--global-back-to-top-text-color);
@@ -95,13 +104,22 @@ html[data-theme="dark"] {
   color-scheme: dark;
 
   --ks-bg: #{$ks-bg-dark};
+  --ks-main-bg: #{$ks-main-bg-dark};
   --ks-surface: #{$ks-surface-dark};
+  --ks-card: #{$ks-card-dark};
   --ks-text: #{$ks-text-dark};
   --ks-text-muted: #{$ks-text-muted-dark};
   --ks-border: #{$ks-border-dark};
   --ks-accent: #{$ks-accent-dark};
-  --ks-accent-fg: #121417;
+  --ks-accent-text: #{$ks-accent-text-dark};
+  --ks-accent-fg: #0f1216;
   --ks-stamp: #{$ks-stamp-dark};
+  --ks-amber: #{$ks-amber-dark};
+  --ks-amber-bg: #{$ks-amber-bg-dark};
+  --ks-badge-bg: #{$ks-badge-bg-dark};
+  --ks-badge-fg: #{$ks-badge-fg-dark};
+  --ks-grid-line: #{$ks-grid-dark};
+  --ks-top-rule: repeating-linear-gradient(-45deg, #ffd426 0 7px, #16191f 7px 14px);
 
   --global-bg-color: #{$ks-bg-dark};
   --global-code-bg-color: #{$code-bg-color-dark};

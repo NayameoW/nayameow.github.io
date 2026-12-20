@@ -4,8 +4,16 @@
 {% if site.enable_publication_thumbnails and entry.preview %}
   {% assign has_thumb = true %}
 {% endif %}
+{% assign venue_data = nil %}
+{% assign is_preprint = false %}
+{% if entry.abbr %}
+  {% assign venue_data = site.data.venues[entry.abbr] %}
+  {% if entry.abbr == 'preprint' or venue_data.preprint %}
+    {% assign is_preprint = true %}
+  {% endif %}
+{% endif %}
 
-<div class="ks-pub-row{% unless has_thumb %} no-thumb{% endunless %}">
+<div class="ks-pub-row{% unless has_thumb %} no-thumb{% endunless %}{% if is_preprint %} is-preprint{% endif %}">
   <!-- Column 1: Paper preview figure (prominent, uncropped) -->
   {% if has_thumb %}
     <div class="ks-pub-thumb">
@@ -31,11 +39,6 @@
   <div id="{{ entry.key }}" class="ks-pub-main">
     <div class="ks-pub-venue-row">
       {%- if entry.abbr -%}
-        {% assign venue_data = site.data.venues[entry.abbr] %}
-        {% assign is_preprint = false %}
-        {% if entry.abbr == 'preprint' or venue_data.preprint %}
-          {% assign is_preprint = true %}
-        {% endif %}
         {% assign short_year = entry.year | append: '' | slice: -2, 2 %}
         {% if is_preprint %}
           {% if entry.arxiv %}

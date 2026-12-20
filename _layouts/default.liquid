@@ -14,7 +14,11 @@
     {% include head.liquid %}
   </head>
 
-  <body class="ks-body">
+  {% assign clean_gallery = false %}
+  {% if page.clean_gallery == true or page.url contains '/photography' %}
+    {% assign clean_gallery = true %}
+  {% endif %}
+  <body class="ks-body{% if clean_gallery %} ks-clean-surface{% endif %}">
     {% include mobile_header.liquid %}
 
     <div class="ks-shell">
