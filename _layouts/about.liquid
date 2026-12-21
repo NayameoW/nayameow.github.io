@@ -1,83 +1,110 @@
 ---
 layout: default
 ---
-<!-- Mobile compact profile card (< 960px only) -->
+<!-- Mobile compact Operator HUD card (< 960px only, 100% English) -->
 <div class="ks-mobile-profile">
   <div class="ks-mobile-avatar">
-    {% include figure.liquid loading="eager" path="assets/img/prof_pic.jpg" sizes="140px" alt="Tiancheng Xing with a cat" cache_bust=true %}
+    {% include figure.liquid loading="eager" path="assets/img/prof_pic.jpg" sizes="160px" alt="Tiancheng Xing at Funamizaka, Otaru" cache_bust=true %}
+    <span class="ks-avatar-shade" aria-hidden="true"></span>
+    <span class="ks-stars ks-stars-sm" aria-label="6-star rarity">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ak-exact-star"/></svg>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ak-exact-star"/></svg>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ak-exact-star"/></svg>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ak-exact-star"/></svg>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ak-exact-star"/></svg>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ak-exact-star"/></svg>
+    </span>
   </div>
   <div class="ks-mobile-identity">
-    <div class="ks-name">{{ site.first_name }} {{ site.last_name }} <span class="ks-name-cn">邢天骋</span></div>
-    <p class="ks-affiliation">Ph.D. Student · <a href="https://www.isct.ac.jp/en" target="_blank" rel="noopener">Institute of Science Tokyo</a></p>
+    <div class="ks-mobile-badges">
+      <span class="ks-mob-pill">LV &middot; Ph.D</span>
+      <span class="ks-mob-pill">ELITE II</span>
+      <span class="ks-mob-pill ks-mob-trust">TRUST 200%</span>
+    </div>
+    <div class="ks-name">{{ site.first_name }} {{ site.last_name }}</div>
+    <p class="ks-affiliation">Ph.D. Student &middot; <a href="https://www.isct.ac.jp/en" target="_blank" rel="noopener">Institute of Science Tokyo</a></p>
     <div class="ks-socials" aria-label="External profiles">
       {% include social.liquid %}
     </div>
   </div>
 </div>
 
-<!-- Subtle trajectory metadata bar -->
-<div class="ks-top-meta">
-  <span>ROUTE: NJU &rarr; NUS &rarr; SCIENCE TOKYO</span>
-  <span class="ks-status-pill">STATUS: ACTIVE &middot; TOKYO</span>
-</div>
-
-<!-- 01 / Overview -->
+<!-- 01 // OVERVIEW -->
 <section class="ks-section" aria-labelledby="section-overview">
   <div class="ks-section-head">
-    <h1 class="ks-section-label" id="section-overview"><span class="ks-num">01</span><span class="ks-sep">/</span><span>Overview</span></h1>
+    <h1 class="ks-section-label" id="section-overview">
+      <span class="ks-tab-pill">01 // OVERVIEW</span>
+      <span class="ks-hatch" aria-hidden="true"></span>
+    </h1>
   </div>
 
-  <div class="ks-bio">
-    {{ content }}
+  <div class="ks-dossier-card">
+    <div class="ks-bio">
+      {{ content }}
+    </div>
+
+    {% if page.interests %}
+      <div class="ks-interests" aria-label="Research interests">
+        {% for topic in page.interests %}
+          <span class="ks-tag">
+            <span class="ks-tag-icon" aria-hidden="true">{% if forloop.first %}&#9672;{% else %}&#9635;{% endif %}</span>
+            <span class="ks-tag-text">{{ topic }}</span>
+          </span>
+        {% endfor %}
+      </div>
+    {% endif %}
+
+    {% if page.collaboration_email %}
+      <div class="ks-collab">
+        <span class="ks-collab-label">Open to Collaboration</span>
+        Interested in working together? Please
+        <a href="mailto:{{ page.collaboration_email }}">email me</a>
+        with a brief description of the project or topic.
+      </div>
+    {% endif %}
   </div>
-
-  {% if page.interests %}
-    <div class="ks-interests" aria-label="Research interests">
-      {% for topic in page.interests %}
-        <span class="ks-tag">{{ topic }}</span>
-      {% endfor %}
-    </div>
-  {% endif %}
-
-  {% if page.collaboration_email %}
-    <div class="ks-collab">
-      <span class="ks-collab-label">Open to Collaboration</span>
-      Interested in working together? Please
-      <a href="mailto:{{ page.collaboration_email }}">email me</a>
-      with a brief description of the project or topic.
-    </div>
-  {% endif %}
 </section>
 
-<!-- 02 / News -->
+<!-- 02 // NEWS -->
 {% if page.announcements and page.announcements.enabled %}
   <section class="ks-section" aria-labelledby="section-news">
     <div class="ks-section-head">
-      <h2 class="ks-section-label" id="section-news"><span class="ks-num">02</span><span class="ks-sep">/</span><span>News</span></h2>
+      <h2 class="ks-section-label" id="section-news">
+        <span class="ks-tab-pill">02 // NEWS</span>
+        <span class="ks-hatch" aria-hidden="true"></span>
+      </h2>
     </div>
-    {% include news.liquid limit=true %}
+    <div class="ks-dossier-card ks-news-card">
+      {% include news.liquid limit=true %}
+    </div>
   </section>
 {% endif %}
 
-<!-- 03 / Selected Publications -->
+<!-- 03 // SELECTED PUBLICATIONS -->
 {% if page.selected_papers %}
   <section class="ks-section" aria-labelledby="section-publications">
     <div class="ks-section-head">
-      <h2 class="ks-section-label" id="section-publications"><span class="ks-num">03</span><span class="ks-sep">/</span><span>Selected Publications</span></h2>
-      <a class="ks-section-more" href="{{ '/publications/' | relative_url }}">All Publications &rarr;</a>
+      <h2 class="ks-section-label" id="section-publications">
+        <span class="ks-tab-pill">03 // SELECTED PUBLICATIONS</span>
+        <span class="ks-hatch" aria-hidden="true"></span>
+      </h2>
+      <a class="ks-section-more" href="{{ '/publications/' | relative_url }}">ALL PUBLICATIONS &rarr;</a>
     </div>
     {% include selected_papers.liquid %}
   </section>
 {% endif %}
 
-<!-- 04 / Through the Lens -->
+<!-- 04 // THROUGH THE LENS -->
 {% if page.photography_preview and site.data.photos %}
   {% assign featured_photos = site.data.photos | where: 'featured', true %}
   {% if featured_photos.size > 0 %}
     <section class="ks-section" aria-labelledby="section-photography">
       <div class="ks-section-head">
-        <h2 class="ks-section-label" id="section-photography"><span class="ks-num">04</span><span class="ks-sep">/</span><span>Through the Lens</span></h2>
-        <a class="ks-section-more" href="{{ '/photography/' | relative_url }}">Gallery &rarr;</a>
+        <h2 class="ks-section-label" id="section-photography">
+          <span class="ks-tab-pill">04 // THROUGH THE LENS</span>
+          <span class="ks-hatch" aria-hidden="true"></span>
+        </h2>
+        <a class="ks-section-more" href="{{ '/photography/' | relative_url }}">GALLERY &rarr;</a>
       </div>
       {% include photo_grid.liquid mode="strip" limit=3 %}
     </section>

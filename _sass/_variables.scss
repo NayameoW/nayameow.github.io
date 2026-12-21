@@ -32,43 +32,42 @@ $grey-900: #212529;
 $white-color: #ffffff !default;
 $black-color: #000000 !default;
 
-// Rhodes Archive (A1) Palette — evolved from Kyoto Swiss
-$ks-bg-light: #f2f3f5 !default;
-$ks-main-bg-light: rgba(255, 255, 255, 0.72) !default;
-$ks-surface-light: #eceef1 !default;
+// Arknights L1 Operator HUD Palette (Light Topographic Plate / Dark PRTS Terminal)
+$ks-bg-light: #e6e9ef !default;
+$ks-surface-light: #dce1e9 !default;
 $ks-card-light: #ffffff !default;
-$ks-text-light: #181a1f !default;
-$ks-text-muted-light: #5b6370 !default;
-$ks-border-light: #d5d8de !default;
-$ks-accent-light: #0098dc !default;
+$ks-text-light: #14171d !default;
+$ks-text-muted-light: #5a6372 !default;
+$ks-border-light: #c4cbd6 !default;
+$ks-shadow-light: rgba(20, 23, 29, 0.09) !default;
+$ks-accent-light: #00a8e8 !default;
 $ks-accent-text-light: #006fa3 !default;
-$ks-stamp-light: #0098dc !default;
-$ks-amber-light: #eab308 !default;
-$ks-amber-bg-light: #f4f1df !default;
-$ks-badge-bg-light: #181a1f !default;
-$ks-badge-fg-light: #ffffff !default;
-$ks-grid-light: rgba(24, 26, 31, 0.036) !default;
+$ks-stamp-light: #00a8e8 !default;
+$ks-tab-bg-light: #14171d !default;
+$ks-tab-fg-light: #ffffff !default;
+$ks-hatch-light: rgba(20, 23, 29, 0.28) !default;
+$ks-ghost-light: rgba(20, 23, 29, 0.055) !default;
+$ks-ring-stroke-light: #e2e8f0 !default;
 
-$ks-bg-dark: #16191f !default;
-$ks-main-bg-dark: rgba(22, 25, 31, 0.86) !default;
-$ks-surface-dark: #1b1f27 !default;
-$ks-card-dark: #1f242d !default;
-$ks-text-dark: #eef1f5 !default;
-$ks-text-muted-dark: #939ca8 !default;
-$ks-border-dark: #2e3440 !default;
+$ks-bg-dark: #12151b !default;
+$ks-surface-dark: #171c24 !default;
+$ks-card-dark: #1a1f28 !default;
+$ks-text-dark: #eef2f8 !default;
+$ks-text-muted-dark: #939eae !default;
+$ks-border-dark: #2d3544 !default;
+$ks-shadow-dark: rgba(0, 0, 0, 0.36) !default;
 $ks-accent-dark: #22bbff !default;
 $ks-accent-text-dark: #56ccff !default;
 $ks-stamp-dark: #22bbff !default;
-$ks-amber-dark: #ffd426 !default;
-$ks-amber-bg-dark: rgba(255, 212, 38, 0.09) !default;
-$ks-badge-bg-dark: #ffd426 !default;
-$ks-badge-fg-dark: #12151a !default;
-$ks-grid-dark: rgba(255, 255, 255, 0.03) !default;
+$ks-tab-bg-dark: #232a36 !default;
+$ks-tab-fg-dark: #ffffff !default;
+$ks-hatch-dark: rgba(255, 255, 255, 0.22) !default;
+$ks-ghost-dark: rgba(255, 255, 255, 0.04) !default;
+$ks-ring-stroke-dark: #56ccff !default;
 
 // Theme colors
-
-$code-bg-color-light: #f4f6f8 !default;
-$code-bg-color-dark: #1e2229 !default;
+$code-bg-color-light: #eef1f5 !default;
+$code-bg-color-dark: #202632 !default;
 
 // Font awesome location
 $fa-font-path: "../webfonts";

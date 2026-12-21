@@ -18,7 +18,25 @@
   {% if page.clean_gallery == true or page.url contains '/photography' %}
     {% assign clean_gallery = true %}
   {% endif %}
+  {% assign ghost_word = 'DOCTOR' %}
+  {% if page.url contains '/publications' %}
+    {% assign ghost_word = 'ARCHIVE' %}
+  {% endif %}
   <body class="ks-body{% if clean_gallery %} ks-clean-surface{% endif %}">
+    <!-- Shared SVG defs (+13.5deg clockwise solid pure-white Arknights star, placed outside display:none for Safari compatibility) -->
+    <svg aria-hidden="true" focusable="false" style="position:absolute;width:0;height:0;overflow:hidden;">
+      <defs>
+        <linearGradient id="ak-pure-star-grad" x1="15%" y1="5%" x2="85%" y2="95%">
+          <stop offset="0%" stop-color="#ffffff"/>
+          <stop offset="72%" stop-color="#f7f9fc"/>
+          <stop offset="100%" stop-color="#dce3ee"/>
+        </linearGradient>
+        <g id="ak-exact-star">
+          <polygon points="14.61,1.11 15.38,9.11 23.17,11.12 15.79,14.33 16.29,22.35 10.96,16.33 3.48,19.27 7.56,12.35 2.45,6.15 10.30,7.89" fill="url(#ak-pure-star-grad)"/>
+        </g>
+      </defs>
+    </svg>
+
     {% include mobile_header.liquid %}
 
     <div class="ks-shell">
@@ -26,6 +44,27 @@
 
       <main class="ks-main" role="main">
         <div class="ks-main-inner">
+          {% unless clean_gallery %}
+            <div class="ks-ghost-word" aria-hidden="true">{{ ghost_word }}</div>
+          {% endunless %}
+
+          <div class="ks-top-hud" aria-label="PRTS terminal status">
+            <div class="ks-hud-route">
+              PRTS // DOCTOR &middot; XING &middot; NJU &rarr; NUS &rarr; SCIENCE TOKYO
+            </div>
+            <button
+              type="button"
+              class="ks-sanity-widget"
+              aria-label="Sanity counter (click to restore sanity)"
+              title="Click + to restore Sanity"
+              onclick="var el=this.querySelector('.ks-san-val');var states=['135/135','136/135','200/135','MAX/135'];var idx=(states.indexOf(el.textContent)+1)%states.length;el.textContent=states[idx];"
+            >
+              <span class="ks-san-lbl">SANITY</span>
+              <span class="ks-san-val">135/135</span>
+              <span class="ks-san-plus">+</span>
+            </button>
+          </div>
+
           {{ content }}
         </div>
         {% include footer.liquid %}

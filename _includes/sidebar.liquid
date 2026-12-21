@@ -11,58 +11,126 @@
   {% assign is_photo = true %}
 {% endif %}
 
-<aside class="ks-sidebar" aria-label="Profile and navigation">
+<aside class="ks-sidebar" aria-label="Operator profile and navigation">
   <div class="ks-sidebar-top">
+    <!-- Block 1: LV Ring + EXP + Elite II (B.Eng -> M.Comp -> Ph.D.) + Max Potential -->
+    <div class="ks-op-top">
+      <div class="ks-lv-ring" title="Academic Level: Doctoral Candidate (Ph.D.)">
+        <svg viewBox="0 0 56 56" width="54" height="54" aria-hidden="true">
+          <circle cx="28" cy="28" r="23.5" fill="rgba(0,0,0,0.38)" stroke="rgba(255,255,255,0.16)" stroke-width="3.2"/>
+          <circle class="ks-lv-arc" cx="28" cy="28" r="23.5" fill="none" stroke-width="3.2" stroke-dasharray="112 148" transform="rotate(-90 28 28)"/>
+        </svg>
+        <div class="ks-lv-text">
+          <small>LV</small>
+          <b>Ph.D</b>
+        </div>
+      </div>
+
+      <div class="ks-exp-col">
+        <div class="ks-exp-bar" title="Current Node: Institute of Science Tokyo">
+          <span>EXP <em>ISCT</em>/2026</span>
+          <b aria-hidden="true">+</b>
+        </div>
+        <div class="ks-elite-row">
+          <div class="ks-elite-pill" title="Elite II: B.Eng. (NJU) -> M.Comp. (NUS) -> Ph.D. (Science Tokyo)">
+            <svg width="14" height="12" viewBox="0 0 24 20" fill="none" aria-hidden="true">
+              <path d="M2 3L12 12L22 3M5 10L12 17L19 10" stroke="#ffffff" stroke-width="2.4"/>
+            </svg>
+            <span>ELITE II</span>
+          </div>
+          <div class="ks-elite-pill" title="Potential">
+            <span class="ks-pot-star" aria-hidden="true">&#10022;</span>
+            <span>MAX</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Block 2: Clean Portrait + Solid White +13.5deg Interlocking 6-Star Cluster -->
     <a class="ks-avatar" href="{{ '/' | relative_url }}" aria-label="{{ site.first_name }} {{ site.last_name }} home">
-      {% include figure.liquid loading="eager" path="assets/img/prof_pic.jpg" sizes="240px" alt="Tiancheng Xing with a cat" cache_bust=true %}
+      {% include figure.liquid loading="eager" path="assets/img/prof_pic.jpg" sizes="280px" alt="Tiancheng Xing at Funamizaka, Otaru" cache_bust=true %}
+      <span class="ks-avatar-shade" aria-hidden="true"></span>
+      <span class="ks-stars" aria-label="6-star rarity">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ak-exact-star"/></svg>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ak-exact-star"/></svg>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ak-exact-star"/></svg>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ak-exact-star"/></svg>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ak-exact-star"/></svg>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ak-exact-star"/></svg>
+      </span>
     </a>
 
+    <!-- Block 3: Clean All-English Identity Below Portrait -->
     <div class="ks-identity">
       <a class="ks-name" href="{{ '/' | relative_url }}">{{ site.first_name }} {{ site.last_name }}</a>
-      <div class="ks-name-cn">邢天骋</div>
       <p class="ks-affiliation">
-        Ph.D. Student · School of Computing<br>
+        Ph.D. Student &middot; School of Computing<br>
         <a href="https://www.isct.ac.jp/en" target="_blank" rel="noopener">Institute of Science Tokyo</a>
-        <span class="ks-node-code">NODE // ISCT &middot; TOKYO</span>
       </p>
     </div>
 
+    <!-- Block 4: TRUST 200% Bar -->
+    <div class="ks-trust-bar" title="Trust: 200%">
+      <span>TRUST &blacktriangleright;&blacktriangleright;</span>
+      <span class="ks-trust-val">200%</span>
+    </div>
+
+    <!-- Block 5: 3 Tactical Operator Boxes (DOCTOR | RANGE | TAGS) -->
+    <div class="ks-tactical-grid" aria-label="Academic dossier summary">
+      <div class="ks-tbox" title="Role: Doctor (Ph.D. Candidate)">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="1.8" aria-hidden="true">
+          <path d="M19 21H5v-2l2-2v-5l-2-2 3-5h3l2 2 4-1 1 3-3 2v4l2 2v4z"/>
+        </svg>
+        <span>DOCTOR</span>
+      </div>
+      <div class="ks-tbox" title="Academic Trajectory: NJU -> NUS -> Science Tokyo">
+        <div class="ks-range-cells" aria-hidden="true">
+          <span class="is-on"></span>
+          <span class="is-on"></span>
+          <span class="is-off"></span>
+        </div>
+        <span>RANGE</span>
+      </div>
+      <div class="ks-tbox ks-tbox-tags">
+        <span class="ks-pos-pill">TOKYO &middot; ISCT</span>
+        <span>SAFETY &middot; PRIVACY</span>
+      </div>
+    </div>
+
+    <!-- Block 6: Tactical Angled Navigation -->
     <nav class="ks-nav" aria-label="Main navigation">
       <a href="{{ '/' | relative_url }}" class="ks-nav-link {% if is_home %}is-active{% endif %}" {% if is_home %}aria-current="page"{% endif %}>
-        <span class="ks-nav-num">01</span>
-        <span class="ks-nav-sep">/</span>
-        <span>About</span>
+        <span class="ks-nav-main">01 // ABOUT</span>
+        <span class="ks-nav-code">INFO</span>
       </a>
       <a href="{{ '/publications/' | relative_url }}" class="ks-nav-link {% if is_pubs %}is-active{% endif %}" {% if is_pubs %}aria-current="page"{% endif %}>
-        <span class="ks-nav-num">02</span>
-        <span class="ks-nav-sep">/</span>
-        <span>Publications</span>
+        <span class="ks-nav-main">02 // PUBLICATIONS</span>
+        <span class="ks-nav-code">FILES</span>
       </a>
       {% if site.data.photos and site.data.photos.size > 0 %}
         <a href="{{ '/photography/' | relative_url }}" class="ks-nav-link {% if is_photo %}is-active{% endif %}" {% if is_photo %}aria-current="page"{% endif %}>
-          <span class="ks-nav-num">03</span>
-          <span class="ks-nav-sep">/</span>
-          <span>Photography</span>
+          <span class="ks-nav-main">03 // PHOTOGRAPHY</span>
+          <span class="ks-nav-code">LENS</span>
         </a>
       {% endif %}
     </nav>
+  </div>
 
+  <!-- Block 7: Socials + Theme Switcher -->
+  <div class="ks-sidebar-bottom">
     <div class="ks-socials" aria-label="External profiles">
       {% include social.liquid %}
     </div>
-  </div>
 
-  {% if site.enable_darkmode %}
-    <div class="ks-sidebar-bottom">
-      <span class="ks-ref-code">REF // PRTS</span>
+    {% if site.enable_darkmode %}
       <button class="ks-theme-btn" type="button" data-theme-toggle aria-label="Toggle color theme" title="Toggle color theme (System / Light / Dark)">
         <i class="ti ti-sun-moon theme-icon-system" aria-hidden="true"></i>
-        <span class="ks-theme-label theme-icon-system">System</span>
+        <span class="ks-theme-label theme-icon-system">SYS</span>
         <i class="ti ti-moon-filled theme-icon-dark" aria-hidden="true"></i>
-        <span class="ks-theme-label theme-icon-dark">Dark</span>
+        <span class="ks-theme-label theme-icon-dark">DARK</span>
         <i class="ti ti-sun-filled theme-icon-light" aria-hidden="true"></i>
-        <span class="ks-theme-label theme-icon-light">Light</span>
+        <span class="ks-theme-label theme-icon-light">LIGHT</span>
       </button>
-    </div>
-  {% endif %}
+    {% endif %}
+  </div>
 </aside>

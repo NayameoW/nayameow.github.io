@@ -12,13 +12,13 @@
 {% endif %}
 
 <header class="ks-mobile-header" role="banner">
-  <a class="ks-mobile-brand" href="{{ '/' | relative_url }}">{{ site.first_name }} {{ site.last_name }}</a>
+  <a class="ks-mobile-brand" href="{{ '/' | relative_url }}">DOCTOR // T. XING</a>
 
   <nav class="ks-mobile-nav" aria-label="Primary navigation">
-    <a href="{{ '/' | relative_url }}" class="{% if is_home %}is-active{% endif %}" {% if is_home %}aria-current="page"{% endif %}>About</a>
-    <a href="{{ '/publications/' | relative_url }}" class="{% if is_pubs %}is-active{% endif %}" {% if is_pubs %}aria-current="page"{% endif %}>Pubs</a>
+    <a href="{{ '/' | relative_url }}" class="{% if is_home %}is-active{% endif %}" {% if is_home %}aria-current="page"{% endif %}>ABOUT</a>
+    <a href="{{ '/publications/' | relative_url }}" class="{% if is_pubs %}is-active{% endif %}" {% if is_pubs %}aria-current="page"{% endif %}>PUBS</a>
     {% if site.data.photos and site.data.photos.size > 0 %}
-      <a href="{{ '/photography/' | relative_url }}" class="{% if is_photo %}is-active{% endif %}" {% if is_photo %}aria-current="page"{% endif %}>Photo</a>
+      <a href="{{ '/photography/' | relative_url }}" class="{% if is_photo %}is-active{% endif %}" {% if is_photo %}aria-current="page"{% endif %}>PHOTO</a>
     {% endif %}
     {% if site.enable_darkmode %}
       <button class="ks-theme-btn" type="button" data-theme-toggle aria-label="Toggle color theme" title="Toggle color theme">

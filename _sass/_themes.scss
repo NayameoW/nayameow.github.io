@@ -1,5 +1,5 @@
 /*******************************************************************************
- * Themes — Rhodes Archive (A1: Engineering Light / PRTS Dark)
+ * Themes — Arknights L1 Operator HUD (Topographic Light / PRTS Dark)
  ******************************************************************************/
 
 @use "sass:color";
@@ -7,24 +7,24 @@
 :root {
   color-scheme: light;
 
-  // Rhodes Archive semantic tokens
+  // Arknights Operator HUD semantic tokens
   --ks-bg: #{$ks-bg-light};
-  --ks-main-bg: #{$ks-main-bg-light};
   --ks-surface: #{$ks-surface-light};
   --ks-card: #{$ks-card-light};
   --ks-text: #{$ks-text-light};
   --ks-text-muted: #{$ks-text-muted-light};
   --ks-border: #{$ks-border-light};
+  --ks-shadow: #{$ks-shadow-light};
   --ks-accent: #{$ks-accent-light};
   --ks-accent-text: #{$ks-accent-text-light};
   --ks-accent-fg: #ffffff;
   --ks-stamp: #{$ks-stamp-light};
-  --ks-amber: #{$ks-amber-light};
-  --ks-amber-bg: #{$ks-amber-bg-light};
-  --ks-badge-bg: #{$ks-badge-bg-light};
-  --ks-badge-fg: #{$ks-badge-fg-light};
-  --ks-grid-line: #{$ks-grid-light};
-  --ks-top-rule: linear-gradient(90deg, #181a1f 0 68%, #0098dc 68% 92%, #eab308 92% 100%);
+  --ks-tab-bg: #{$ks-tab-bg-light};
+  --ks-tab-fg: #{$ks-tab-fg-light};
+  --ks-hatch: #{$ks-hatch-light};
+  --ks-ghost: #{$ks-ghost-light};
+  --ks-ring-stroke: #{$ks-ring-stroke-light};
+  --ks-topo-bg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='480' height='480' viewBox='0 0 480 480'%3E%3Cg fill='none' stroke='%2314171d' stroke-opacity='0.075' stroke-width='1.15'%3E%3Cpath d='M-40 72 C72 24 168 132 288 84 C384 45 432 108 520 66'/%3E%3Cpath d='M-40 138 C84 86 192 192 318 132 C408 90 456 156 520 120'/%3E%3Cpath d='M-40 210 C102 162 210 256 348 192 C426 156 470 216 520 186'/%3E%3Cpath d='M-36 324 C96 276 192 372 324 312 C420 270 468 348 520 306'/%3E%3Cpath d='M-36 392 C114 342 222 432 354 372 C432 336 476 408 520 374'/%3E%3C/g%3E%3C/svg%3E");
   --ks-font-sans: "Inter", "Noto Sans SC", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --ks-font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
@@ -41,16 +41,16 @@
   --global-footer-link-color: #{$ks-accent-light};
   --global-distill-app-color: #{$ks-text-muted-light};
   --global-divider-color: #{$ks-border-light};
-  --global-card-bg-color: #{$ks-surface-light};
+  --global-card-bg-color: #{$ks-card-light};
   --global-highlight-color: #{$ks-stamp-light};
   --global-back-to-top-bg-color: rgba(
     #{color.channel($ks-text-light, "red", $space: rgb)},
     #{color.channel($ks-text-light, "green", $space: rgb)},
     #{color.channel($ks-text-light, "blue", $space: rgb)},
-    0.72
+    0.78
   );
   --global-back-to-top-text-color: #{$white-color};
-  --global-newsletter-bg-color: #{$ks-surface-light};
+  --global-newsletter-bg-color: #{$ks-card-light};
   --global-newsletter-text-color: #{$ks-text-light};
 
   --global-tip-block: #2e7d5b;
@@ -104,22 +104,22 @@ html[data-theme="dark"] {
   color-scheme: dark;
 
   --ks-bg: #{$ks-bg-dark};
-  --ks-main-bg: #{$ks-main-bg-dark};
   --ks-surface: #{$ks-surface-dark};
   --ks-card: #{$ks-card-dark};
   --ks-text: #{$ks-text-dark};
   --ks-text-muted: #{$ks-text-muted-dark};
   --ks-border: #{$ks-border-dark};
+  --ks-shadow: #{$ks-shadow-dark};
   --ks-accent: #{$ks-accent-dark};
   --ks-accent-text: #{$ks-accent-text-dark};
-  --ks-accent-fg: #0f1216;
+  --ks-accent-fg: #0f1217;
   --ks-stamp: #{$ks-stamp-dark};
-  --ks-amber: #{$ks-amber-dark};
-  --ks-amber-bg: #{$ks-amber-bg-dark};
-  --ks-badge-bg: #{$ks-badge-bg-dark};
-  --ks-badge-fg: #{$ks-badge-fg-dark};
-  --ks-grid-line: #{$ks-grid-dark};
-  --ks-top-rule: repeating-linear-gradient(-45deg, #ffd426 0 7px, #16191f 7px 14px);
+  --ks-tab-bg: #{$ks-tab-bg-dark};
+  --ks-tab-fg: #{$ks-tab-fg-dark};
+  --ks-hatch: #{$ks-hatch-dark};
+  --ks-ghost: #{$ks-ghost-dark};
+  --ks-ring-stroke: #{$ks-ring-stroke-dark};
+  --ks-topo-bg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='480' height='480' viewBox='0 0 480 480'%3E%3Cg fill='none' stroke='%2356ccff' stroke-opacity='0.065' stroke-width='1.15'%3E%3Cpath d='M-40 72 C72 24 168 132 288 84 C384 45 432 108 520 66'/%3E%3Cpath d='M-40 138 C84 86 192 192 318 132 C408 90 456 156 520 120'/%3E%3Cpath d='M-40 210 C102 162 210 256 348 192 C426 156 470 216 520 186'/%3E%3Cpath d='M-36 324 C96 276 192 372 324 312 C420 270 468 348 520 306'/%3E%3Cpath d='M-36 392 C114 342 222 432 354 372 C432 336 476 408 520 374'/%3E%3C/g%3E%3C/svg%3E");
 
   --global-bg-color: #{$ks-bg-dark};
   --global-code-bg-color: #{$code-bg-color-dark};
@@ -133,16 +133,16 @@ html[data-theme="dark"] {
   --global-footer-link-color: #{$ks-accent-dark};
   --global-distill-app-color: #{$ks-text-dark};
   --global-divider-color: #{$ks-border-dark};
-  --global-card-bg-color: #{$ks-surface-dark};
+  --global-card-bg-color: #{$ks-card-dark};
   --global-highlight-color: #{$ks-stamp-dark};
   --global-back-to-top-bg-color: rgba(
     #{color.channel($ks-text-dark, "red", $space: rgb)},
     #{color.channel($ks-text-dark, "green", $space: rgb)},
     #{color.channel($ks-text-dark, "blue", $space: rgb)},
-    0.8
+    0.82
   );
   --global-back-to-top-text-color: #{$ks-bg-dark};
-  --global-newsletter-bg-color: #{$ks-surface-dark};
+  --global-newsletter-bg-color: #{$ks-card-dark};
   --global-newsletter-text-color: #{$ks-text-dark};
 
   .only-light {
