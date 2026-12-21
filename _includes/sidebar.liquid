@@ -69,9 +69,15 @@
       </p>
     </div>
 
-    <!-- Block 4: TRUST 200% Bar -->
+    <!-- Block 4: TRUST 200% Bar (inline SVG double-triangle, zero HTML entity risk) -->
     <div class="ks-trust-bar" title="Trust: 200%">
-      <span>TRUST &blacktriangleright;&blacktriangleright;</span>
+      <span class="ks-trust-label">
+        <span>TRUST</span>
+        <svg width="12" height="8" viewBox="0 0 12 8" aria-hidden="true">
+          <polygon points="0,0.5 5,4 0,7.5" fill="currentColor"/>
+          <polygon points="6,0.5 11,4 6,7.5" fill="currentColor"/>
+        </svg>
+      </span>
       <span class="ks-trust-val">200%</span>
     </div>
 
