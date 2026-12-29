@@ -234,16 +234,16 @@ body.ks-body {
   position: absolute;
   left: 0;
   right: 0;
-  bottom: 0;
+  top: 0;
   height: 44px;
-  background: linear-gradient(180deg, transparent 0%, rgba(10, 13, 18, 0.52) 100%);
+  background: linear-gradient(0deg, transparent 0%, rgba(10, 13, 18, 0.52) 100%);
   pointer-events: none;
 }
 
 .ks-stars {
   position: absolute;
   left: 7px;
-  bottom: 6px;
+  top: 6px;
   display: flex;
   align-items: center;
   pointer-events: none;
@@ -255,17 +255,6 @@ body.ks-body {
     margin-right: -4.6px;
     flex-shrink: 0;
     filter: drop-shadow(0 1.5px 2.6px rgba(0, 0, 0, 0.85));
-  }
-}
-
-.ks-stars-sm {
-  left: 5px;
-  bottom: 4px;
-
-  svg {
-    width: 16px;
-    height: 16px;
-    margin-right: -3.2px;
   }
 }
 
@@ -550,14 +539,10 @@ body.ks-body .ks-nav-link {
 }
 
 // =============================================================================
-// Mobile Header & Compact Obsidian Operator Card (< 960px)
+// Mobile Header (< 960px)
 // =============================================================================
 
 .ks-mobile-header {
-  display: none;
-}
-
-.ks-mobile-profile {
   display: none;
 }
 
@@ -625,101 +610,6 @@ body.ks-body .ks-nav-link {
 
     .ks-theme-label {
       display: none;
-    }
-  }
-
-  .ks-mobile-profile {
-    display: flex;
-    align-items: center;
-    gap: 1rem;
-    padding: 1rem;
-    margin-bottom: 1.5rem;
-    background: linear-gradient(135deg, #171b22 0%, #101319 100%);
-    color: #f2f5fa;
-    border: 1px solid #2b3342;
-    border-left: 3.5px solid var(--ks-accent);
-    box-shadow: 4px 4px 0 var(--ks-shadow);
-  }
-
-  .ks-mobile-avatar {
-    position: relative;
-    flex-shrink: 0;
-    width: 96px;
-    overflow: hidden;
-    border: 1px solid rgba(255, 255, 255, 0.22);
-    background-color: #0b0d11;
-
-    figure,
-    picture {
-      margin: 0;
-      width: 100%;
-      display: block;
-    }
-
-    img {
-      width: 100%;
-      aspect-ratio: 1 / 1;
-      object-fit: cover;
-      object-position: 45% 40%;
-      display: block;
-    }
-  }
-
-  .ks-mobile-badges {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.3rem;
-    margin-bottom: 0.3rem;
-  }
-
-  .ks-mob-pill {
-    font-family: var(--ks-font-mono);
-    font-size: 0.6rem;
-    font-weight: 700;
-    letter-spacing: 0.04em;
-    padding: 0.1rem 0.38rem;
-    background: rgba(255, 255, 255, 0.08);
-    border: 1px solid rgba(255, 255, 255, 0.18);
-    color: #eaf0f8;
-  }
-
-  .ks-mob-trust {
-    background: #ffffff;
-    color: #14171d;
-    border-bottom: 2px solid #f07818;
-  }
-
-  .ks-mobile-identity {
-    min-width: 0;
-
-    .ks-name {
-      font-size: 1.1rem;
-      font-weight: 800;
-      color: #ffffff;
-      line-height: 1.2;
-    }
-
-    .ks-affiliation {
-      font-size: 0.76rem;
-      color: #a9b3c4;
-      margin: 0.15rem 0 0.5rem;
-
-      a {
-        color: #dce4f0;
-        border-bottom: 1px solid rgba(255, 255, 255, 0.22);
-      }
-    }
-
-    .ks-socials {
-      gap: 0.85rem;
-
-      a {
-        font-size: 1.2rem;
-
-        i.ai {
-          font-size: 1.3rem;
-        }
-      }
     }
   }
 }
@@ -1338,7 +1228,7 @@ body.ks-body .ks-ghost-word {
         gap: 0.42rem;
         margin-top: 0.4rem;
 
-        a.btn {
+        .btn {
           font-family: var(--ks-font-mono);
           font-size: 0.73rem;
           font-weight: 600;
@@ -1355,14 +1245,15 @@ body.ks-body .ks-ghost-word {
           box-shadow: none !important;
           cursor: pointer;
 
-          &:hover {
-            color: #ffffff !important;
-            border-color: var(--ks-accent);
-            background-color: var(--ks-accent);
+          &:hover,
+          &:focus-visible {
+            color: var(--ks-card) !important;
+            border-color: var(--ks-accent-text);
+            background-color: var(--ks-accent-text);
           }
         }
 
-        a.award.btn {
+        .award.btn {
           border-color: #f07818;
           color: #f07818 !important;
         }
@@ -1427,6 +1318,8 @@ body.ks-body .ks-ghost-word {
           border: 1px solid var(--ks-border);
           border-radius: 0;
           overflow-x: auto;
+          white-space: pre-wrap;
+          overflow-wrap: anywhere;
         }
       }
     }
@@ -1631,6 +1524,12 @@ body.ks-body .ks-ghost-word {
 .ks-photo-card[hidden],
 .unloaded {
   display: none !important;
+}
+
+@media screen {
+  .publications ol.bibliography li .hidden:not(.open) {
+    visibility: hidden;
+  }
 }
 
 .publications ol.bibliography li .hidden.open {

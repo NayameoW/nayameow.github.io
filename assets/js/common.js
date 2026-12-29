@@ -1,19 +1,13 @@
 $(document).ready(function () {
-  // add toggle functionality to abstract, award and bibtex buttons
-  $("a.abstract").click(function () {
-    $(this).parent().parent().find(".abstract.hidden").toggleClass("open");
-    $(this).parent().parent().find(".award.hidden.open").toggleClass("open");
-    $(this).parent().parent().find(".bibtex.hidden.open").toggleClass("open");
-  });
-  $("a.award").click(function () {
-    $(this).parent().parent().find(".abstract.hidden.open").toggleClass("open");
-    $(this).parent().parent().find(".award.hidden").toggleClass("open");
-    $(this).parent().parent().find(".bibtex.hidden.open").toggleClass("open");
-  });
-  $("a.bibtex").click(function () {
-    $(this).parent().parent().find(".abstract.hidden.open").toggleClass("open");
-    $(this).parent().parent().find(".award.hidden.open").toggleClass("open");
-    $(this).parent().parent().find(".bibtex.hidden").toggleClass("open");
+  // Keep the buttons and details for each paper in sync.
+  $(".ks-pub-main .links button[aria-controls]").on("click", function () {
+    const panel = document.getElementById(this.getAttribute("aria-controls"));
+    const row = this.closest(".ks-pub-main");
+    const open = !panel.classList.contains("open");
+    row.querySelectorAll(".hidden.open").forEach((item) => item.classList.remove("open"));
+    row.querySelectorAll('button[aria-expanded="true"]').forEach((button) => button.setAttribute("aria-expanded", "false"));
+    panel.classList.toggle("open", open);
+    this.setAttribute("aria-expanded", String(open));
   });
   $("a").removeClass("waves-effect waves-light");
 

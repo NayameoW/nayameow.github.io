@@ -3,6 +3,11 @@ layout: about
 title: About
 permalink: /
 
+lobby_backgrounds:
+  light: /assets/backgrounds/rhodes-bridge.jpg
+  dark: /assets/backgrounds/rhodes-command.jpg
+  source: https://www.arknights.jp/fankit
+
 announcements:
   enabled: true
   limit: 5
@@ -11,7 +16,7 @@ selected_papers: true
 photography_preview: true
 
 interests:
-  - LLM / VLA / WM Safety
+  - RSI Safety
   - Video Privacy & Security
 
 collaboration_email: xing.t.13fb@m.isct.ac.jp

@@ -1,4 +1,10 @@
 <footer class="ks-footer" role="contentinfo">
   <span>&copy; {{ site.time | date: '%Y' }} {{ site.first_name }} {{ site.last_name }}</span>
+  {% if page.lobby_backgrounds.source %}
+    <span>
+      Backgrounds from <a href="{{ page.lobby_backgrounds.source }}">Arknights Fan Kit</a>
+      &middot; &copy; Hypergryph / Yostar
+    </span>
+  {% endif %}
   <span>PRTS // FILE {{ page.section_num | default: '01' }} &middot; TOKYO</span>
 </footer>

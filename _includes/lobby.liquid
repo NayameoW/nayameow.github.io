@@ -1,0 +1,108 @@
+<header class="lobby" id="home" aria-labelledby="operator-name">
+  <div class="lobby-scene" aria-hidden="true"
+    style="--day: url('{{ page.lobby_backgrounds.light | relative_url | bust_file_cache }}'); --night: url('{{ page.lobby_backgrounds.dark | relative_url | bust_file_cache }}');"></div>
+
+  <div class="lobby-toolbar">
+    <div class="lobby-brand">
+      <img src="{{ '/assets/img/rhodes_crest.svg' | relative_url }}" width="42" height="42" alt="">
+      <strong>PRTS</strong>
+      <span>HOME</span>
+    </div>
+
+    <div class="lobby-status">
+      <span class="lobby-clock">
+        <i class="ti ti-map-pin-filled" aria-hidden="true"></i>
+        Tokyo <time data-tokyo-time></time>
+      </span>
+      {% include sanity.liquid %}
+    </div>
+
+    {% if site.enable_darkmode %}
+      <button type="button" class="lobby-tool" data-theme-toggle aria-label="Toggle color theme" title="Toggle color theme">
+        <i class="ti ti-sun-moon theme-icon-system" aria-hidden="true"></i>
+        <i class="ti ti-sun-filled theme-icon-light" aria-hidden="true"></i>
+        <i class="ti ti-moon-filled theme-icon-dark" aria-hidden="true"></i>
+      </button>
+    {% endif %}
+    <button type="button" class="lobby-tool" data-scene-toggle hidden aria-pressed="false" aria-label="Scenery mode" title="Hide interface">
+      <i class="ti ti-arrows-maximize" aria-hidden="true"></i>
+    </button>
+  </div>
+
+  <div class="lobby-identity">
+    <div class="lobby-rank">
+      {% include stars.liquid %}
+      <svg viewBox="0 0 28 20" width="26" height="19" fill="currentColor" aria-hidden="true">
+        <path d="M0 0l14 8L28 0l-4 6-10 6L4 6zM4 9l10 6 10-6-3 6-7 5-7-5z"/>
+      </svg>
+      Elite II
+    </div>
+    <h1 id="operator-name">{{ site.first_name }} {{ site.last_name }}</h1>
+    <p class="lobby-role">Ph.D. Student <span>/</span> Institute of Science Tokyo</p>
+    {% if page.interests %}
+      <ul class="lobby-topics" aria-label="Research interests">
+        {% for topic in page.interests %}<li>{{ topic }}</li>{% endfor %}
+      </ul>
+    {% endif %}
+    <div class="ks-socials" role="group" aria-label="External profiles">
+      {% include social.liquid %}
+    </div>
+  </div>
+
+  <nav class="lobby-menu" aria-label="Main navigation">
+    <a class="lobby-action lobby-archive" href="{{ '/publications/' | relative_url }}">
+      <svg class="lobby-symbol" viewBox="0 0 80 80" aria-hidden="true">
+        <path d="M40 2 78 24 40 46 2 24zM2 34l38 22 38-22v10L40 66 2 44zM2 52l38 22 38-22v6L40 80 2 58z"/>
+        <path fill="var(--tile)" d="M40 13 59 24 40 35 21 24zm0 6-9 5 9 5 9-5z" fill-rule="evenodd"/>
+      </svg>
+      <span>Publications<small>Research archive</small></span>
+      <svg class="lobby-launch" viewBox="0 0 52 44" aria-hidden="true">
+        <path d="M1 2h13l14 20-14 20H1l14-20zm22 0h13l14 20-14 20H23l14-20z"/>
+      </svg>
+    </a>
+
+    <div class="lobby-row">
+      <a class="lobby-action lobby-profile" href="#section-overview">
+        <svg class="lobby-symbol" viewBox="0 0 64 64" aria-hidden="true">
+          <path d="M2 8h60v48H2zm6 6v36h48V14z" fill-rule="evenodd"/>
+          <path d="M21 18a8 8 0 0 0-8 8c0 3 2 6 4 8l-7 5v7h23v-7l-8-5c2-2 4-5 4-8a8 8 0 0 0-8-8zm15 2h16v5H36zm0 10h16v4H36zm0 9h10v4H36z"/>
+        </svg>
+        <span>Profile<small>Operator file</small></span>
+      </a>
+      {% if page.announcements.enabled %}
+        <a class="lobby-action lobby-news" href="#section-news">
+          <svg class="lobby-symbol" viewBox="0 0 64 64" aria-hidden="true">
+            <path d="M3 24h13v20H3zm16 0L49 9v50L19 44zm-9 23h11l6 12H16zM52 25a9 9 0 0 1 0 18z"/>
+          </svg>
+          <span>News<small>Bulletins</small></span>
+        </a>
+      {% endif %}
+    </div>
+
+    <div class="lobby-row">
+      {% if site.data.photos.size > 0 %}
+        <a class="lobby-action lobby-gallery" href="{{ '/photography/' | relative_url }}">
+          <i class="ti ti-camera" aria-hidden="true"></i>
+          <span>Gallery<small>Photography</small></span>
+        </a>
+      {% endif %}
+      {% if page.collaboration_email %}
+        <a class="lobby-action lobby-contact" href="mailto:{{ page.collaboration_email }}">
+          <svg class="lobby-symbol" viewBox="0 0 64 64" aria-hidden="true">
+            <path d="M2 11h60L32 36zm0 6 19 16L2 51zm60 0v34L43 33zM6 54l19-18 7 6 7-6 19 18z"/>
+          </svg>
+          <span>Contact<small><span>Open to </span>collaboration</small></span>
+          <i class="ti ti-arrow-up-right" aria-hidden="true"></i>
+        </a>
+      {% endif %}
+    </div>
+  </nav>
+
+  <a href="#section-overview" class="lobby-scroll">
+    <span>Scroll</span>
+    <svg viewBox="0 0 28 16" width="24" height="14" aria-hidden="true">
+      <path d="m2 1 12 7L26 1M2 7l12 7 12-7" stroke="currentColor" stroke-width="1.6" fill="none"/>
+    </svg>
+  </a>
+</header>
+<script defer src="{{ '/assets/js/lobby.js' | relative_url | bust_file_cache }}"></script>

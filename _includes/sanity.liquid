@@ -1,0 +1,11 @@
+<button
+  type="button"
+  class="ks-sanity-widget"
+  aria-label="Sanity counter (click to restore sanity)"
+  title="Click + to restore Sanity"
+  onclick="var el=this.querySelector('.ks-san-val');var states=['135/135','136/135','200/135','MAX/135'];var idx=(states.indexOf(el.textContent)+1)%states.length;el.textContent=states[idx];"
+>
+  <span class="ks-san-lbl">SANITY</span>
+  <span class="ks-san-val" aria-live="polite">135/135</span>
+  <span class="ks-san-plus">+</span>
+</button>

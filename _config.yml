@@ -8,10 +8,10 @@ middle_name:
 last_name: Xing
 contact_note: 
 description: > # the ">" symbol means to ignore newlines until "footer_text:"
-  Tiancheng Xing — Ph.D. Student at Institute of Science Tokyo. Research on LLM/VLA/WM Safety and Video Privacy & Security.
+  Tiancheng Xing — Ph.D. Student at Institute of Science Tokyo. Research on RSI Safety and Video Privacy & Security.
 footer_text: >
   Tokyo.
-keywords: Tiancheng Xing, Institute of Science Tokyo, AI Safety, LLM Safety, Video Privacy, Security # add your own keywords or leave empty
+keywords: Tiancheng Xing, Institute of Science Tokyo, AI Safety, RSI Safety, Video Privacy, Security # add your own keywords or leave empty
 lang: en # the language of your site (for example: en, fr, cn, ru, etc.)
 icon: rhodes_crest.svg # the emoji used as the favicon (alternatively, provide image name in /assets/img/)
 

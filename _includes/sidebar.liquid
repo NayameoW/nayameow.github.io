@@ -48,16 +48,9 @@
 
     <!-- Block 2: Clean Portrait + Solid White +13.5deg Interlocking 6-Star Cluster -->
     <a class="ks-avatar" href="{{ '/' | relative_url }}" aria-label="{{ site.first_name }} {{ site.last_name }} home">
-      {% include figure.liquid loading="eager" path="assets/img/prof_pic.jpg" sizes="280px" alt="Tiancheng Xing at Funamizaka, Otaru" cache_bust=true %}
+      {% include figure.liquid loading="eager" path="assets/img/prof_pic.jpg" sizes="280px" alt="Tiancheng Xing with a calico cat on his head" cache_bust=true %}
       <span class="ks-avatar-shade" aria-hidden="true"></span>
-      <span class="ks-stars" aria-label="6-star rarity">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ak-exact-star"/></svg>
-        <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ak-exact-star"/></svg>
-        <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ak-exact-star"/></svg>
-        <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ak-exact-star"/></svg>
-        <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ak-exact-star"/></svg>
-        <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ak-exact-star"/></svg>
-      </span>
+      {% include stars.liquid %}
     </a>
 
     <!-- Block 3: Clean All-English Identity Below Portrait -->
@@ -69,17 +62,7 @@
       </p>
     </div>
 
-    <!-- Block 4: TRUST 200% Bar (inline SVG double-triangle, zero HTML entity risk) -->
-    <div class="ks-trust-bar" title="Trust: 200%">
-      <span class="ks-trust-label">
-        <span>TRUST</span>
-        <svg width="12" height="8" viewBox="0 0 12 8" aria-hidden="true">
-          <polygon points="0,0.5 5,4 0,7.5" fill="currentColor"/>
-          <polygon points="6,0.5 11,4 6,7.5" fill="currentColor"/>
-        </svg>
-      </span>
-      <span class="ks-trust-val">200%</span>
-    </div>
+    {% include trust.liquid %}
 
     <!-- Block 5: 3 Tactical Operator Boxes (DOCTOR | RANGE | TAGS) -->
     <div class="ks-tactical-grid" aria-label="Academic dossier summary">
@@ -124,7 +107,7 @@
 
   <!-- Block 7: Socials + Theme Switcher -->
   <div class="ks-sidebar-bottom">
-    <div class="ks-socials" aria-label="External profiles">
+    <div class="ks-socials" role="group" aria-label="External profiles">
       {% include social.liquid %}
     </div>
 

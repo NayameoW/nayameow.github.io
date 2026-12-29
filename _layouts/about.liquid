@@ -1,50 +1,26 @@
 ---
 layout: default
 ---
-<!-- Mobile compact Operator HUD card (< 960px only, 100% English) -->
-<div class="ks-mobile-profile">
-  <div class="ks-mobile-avatar">
-    {% include figure.liquid loading="eager" path="assets/img/prof_pic.jpg" sizes="160px" alt="Tiancheng Xing at Funamizaka, Otaru" cache_bust=true %}
-    <span class="ks-avatar-shade" aria-hidden="true"></span>
-    <span class="ks-stars ks-stars-sm" aria-label="6-star rarity">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ak-exact-star"/></svg>
-      <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ak-exact-star"/></svg>
-      <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ak-exact-star"/></svg>
-      <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ak-exact-star"/></svg>
-      <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ak-exact-star"/></svg>
-      <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ak-exact-star"/></svg>
-    </span>
-  </div>
-  <div class="ks-mobile-identity">
-    <div class="ks-mobile-badges">
-      <span class="ks-mob-pill">LV &middot; Ph.D</span>
-      <span class="ks-mob-pill">ELITE II</span>
-      <span class="ks-mob-pill ks-mob-trust">TRUST 200%</span>
-    </div>
-    <div class="ks-name">{{ site.first_name }} {{ site.last_name }}</div>
-    <p class="ks-affiliation">Ph.D. Student &middot; <a href="https://www.isct.ac.jp/en" target="_blank" rel="noopener">Institute of Science Tokyo</a></p>
-    <div class="ks-socials" aria-label="External profiles">
-      {% include social.liquid %}
-    </div>
-  </div>
-</div>
-
 <!-- 01 // OVERVIEW -->
 <section class="ks-section" aria-labelledby="section-overview">
   <div class="ks-section-head">
-    <h1 class="ks-section-label" id="section-overview">
+    <h2 class="ks-section-label" id="section-overview">
       <span class="ks-tab-pill">01 // OVERVIEW</span>
       <span class="ks-hatch" aria-hidden="true"></span>
-    </h1>
+    </h2>
   </div>
 
-  <div class="ks-dossier-card">
+  <div class="ks-dossier-card ks-overview">
+    <div class="ks-portrait">
+      {% include figure.liquid path="assets/img/prof_pic.jpg" sizes="(max-width: 720px) 300px, 260px" alt="Tiancheng Xing with a calico cat on his head" cache_bust=true %}
+      {% include trust.liquid %}
+    </div>
     <div class="ks-bio">
       {{ content }}
     </div>
 
     {% if page.interests %}
-      <div class="ks-interests" aria-label="Research interests">
+      <div class="ks-interests" role="group" aria-label="Research interests">
         {% for topic in page.interests %}
           <span class="ks-tag">
             <span class="ks-tag-icon" aria-hidden="true">{% if forloop.first %}&#9672;{% else %}&#9635;{% endif %}</span>
